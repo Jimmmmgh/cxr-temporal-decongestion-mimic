@@ -26,7 +26,7 @@ Study: Report-supervised temporal learning for radiographic decongestion: expert
 | 13b | Give reasons for non-participation or exclusion at each stage. | Fig 1; Materials and methods; Results: Clinical cohort | Reported |
 | 13c | Consider use of a flow diagram. | Fig 1 | Reported |
 | 14a | Give participant characteristics and relevant exposures and confounders. | Table 2; S1 Appendix Table S7 | Reported |
-| 14b | Indicate numbers with missing data for each variable of interest. | S1 Appendix Table S7 and Reproducibility boundary; cohort audit in public repository | Reported |
+| 14b | Indicate numbers with missing data for each variable of interest. | S1 Appendix Table S9 | Reported |
 | 14c | Summarize follow-up time. | Not a longitudinal follow-up study; radiograph interval is reported in Table 2 and Results | Not applicable |
 | 15 | Report outcome events or summary measures over time. | Results: Clinical cohort and Fluid-balance construct validity; Tables 2-3; S1 Appendix Tables S4-S8 | Reported |
 | 16a | Give unadjusted and adjusted estimates with precision and identify adjusted confounders. | Table 3; Fig 5; S1 Appendix Tables S4-S8; Materials and methods lists covariates | Reported |

@@ -10,7 +10,7 @@ This retrospective study used consecutive frontal chest radiographs from MIMIC-C
 
 1. discrimination of expert-labeled improving, stable, and worsening pulmonary edema and pleural effusion;
 2. performance gain over a current-image-only comparator; and
-3. association between the image-only temporal score and exact net fluid balance recorded between radiograph timestamps.
+3. association between the image-only temporal score and recorded net fluid balance over the exact interval between radiograph timestamps.
 
 The repository supports inspection and re-execution by researchers who independently obtain access to the controlled MIMIC resources. It does not contain patient-level data.
 

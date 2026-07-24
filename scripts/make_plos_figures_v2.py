@@ -884,9 +884,9 @@ def figure6() -> dict[str, object]:
     ax.set_ylabel("Observed in-hospital mortality (%)")
     ax.set_xlabel("Paired-score quartile (Q1 to Q4 more favorable)")
     ax.set_title("Unadjusted descriptive rate", loc="left")
-    ax.set_ylim(5, 29)
+    ax.set_ylim(0, 30)
     for index, value in enumerate(rate):
-        ax.text(index, value + 1.6, f"{value:.1f}%", ha="center", fontsize=6.8, color=DARK)
+        ax.text(index, value + 1.3, f"{value:.1f}%", ha="center", fontsize=6.8, color=DARK)
     clean_axis(ax, "y")
     panel_label(ax, "B")
     fig.text(

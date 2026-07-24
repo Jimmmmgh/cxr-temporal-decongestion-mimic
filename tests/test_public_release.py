@@ -92,6 +92,7 @@ def test_required_public_assets_exist():
         ROOT / "scripts" / "make_plos_figures_v2.py",
         ROOT / "results" / "expert_model_performance_biovilt_report_clinicalholdout.csv",
         ROOT / "results" / "interval_fluid_validation_clinicalholdout.csv",
+        ROOT / "tables" / "tableS9_clinical_missingness.csv",
         ROOT / "figure_source_data" / "Fig5_net_balance_forest.csv",
         ROOT / "qa" / "public_release_privacy_audit.json",
     ]

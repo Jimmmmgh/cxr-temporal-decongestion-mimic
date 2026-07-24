@@ -8,7 +8,7 @@ This manuscript-level map complements, but does not replace, any publisher-suppl
 |---|---|---|
 | Identification as a medical-imaging artificial intelligence study | Title; Abstract; Introduction | Reported |
 | Clinical rationale and intended use | Introduction; Author summary; Discussion | Retrospective longitudinal phenotyping, not clinical deployment |
-| Study design and data sources | Materials and methods: Study design, data sources, and reporting guidance | Reported with versions and citations |
+| Study design and data sources | Materials and methods: Study design, data sources, and reporting guidance | MIMIC-CXR-JPG version and linked-resource citations reported |
 | Eligibility and pair construction | Materials and methods: Radiograph pairs; Loop-diuretic clinical cohort; S1 Appendix | Reported |
 | Reference standard source and classes | Materials and methods: Radiograph pairs and expert reference standard; S1 Appendix Table S1 | Reported |
 | Annotation and weak-label procedure | Materials and methods: Report-derived supervision; S1 Appendix | Reported |
@@ -22,12 +22,12 @@ This manuscript-level map complements, but does not replace, any publisher-suppl
 | Calibration | Materials and methods: Image representation; S1 Appendix | Validation-only temperature scaling |
 | Performance metrics and uncertainty | Materials and methods: Statistical analysis; Results; Table 1; Figs 3-4 | Subject-clustered bootstrap confidence intervals |
 | Handling of repeated observations | Materials and methods: Statistical analysis | Subject-clustered bootstrap and robust standard errors |
-| Handling of missing data | Materials and methods: Statistical analysis | Median imputation with indicators; unknown category |
+| Handling of missing data | Materials and methods: Statistical analysis; S1 Appendix Table S9 | Numeric imputation with indicators; unknown text category; counts reported |
 | Subgroup and sensitivity analyses | Materials and methods: Statistical analysis; Results; Table 3; S1 Appendix | Same view, device stability, baseline finding, interval, incremental model |
 | Failure and error analysis | Results; Fig 4; Discussion | Stable-class weakness and device attenuation reported |
 | Flow of observations | Fig 1; Results: Clinical cohort | Reported |
 | Baseline characteristics | Table 2; S1 Appendix Table S7 | Reported |
-| Main and negative results | Results; Tables 1-3; S1 Appendix Tables S4-S8 | Prespecified negative endpoints reported |
+| Main and negative results | Results; Tables 1-3; S1 Appendix Tables S4-S9 | Prespecified negative endpoints and missingness reported |
 | Clinical significance and intended interpretation | Author summary; Discussion; Conclusion | Construct validity only; no causal or deployment claim |
 | Generalizability | Discussion | Single-center, internal era testing only |
 | Data and code access | Data availability; public GitHub repository | Aggregate data and code only; restricted artifacts excluded |

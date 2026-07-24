@@ -312,6 +312,40 @@ def quartiles(frame: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def missingness_table(frame: pd.DataFrame) -> pd.DataFrame:
+    discovery = frame.loc[
+        frame["anchor_year_group"].isin(["2008 - 2010", "2011 - 2013"])
+    ].copy()
+    heldout = frame.loc[frame["anchor_year_group"].eq("2014 - 2016")].copy()
+    variables = [
+        ("Baseline pulmonary edema structured label", "edema"),
+        ("Baseline pleural effusion structured label", "pleural_effusion"),
+        ("Baseline creatinine", "baseline_creatinine"),
+        ("Baseline blood urea nitrogen", "baseline_bun"),
+        ("6-hour mean arterial pressure", "mbp_mean_6h"),
+        ("Baseline support-device structured label", "support_devices"),
+        ("Follow-up support-device structured label", "followup_support_devices"),
+        ("24-hour urine output", "urine_output_24h_ml_kg"),
+        ("Creatinine change", "creatinine_change"),
+    ]
+
+    def summarize_missing(subset: pd.DataFrame, column: str) -> str:
+        missing = int(subset[column].isna().sum())
+        return f"{missing:,} ({100 * missing / len(subset):.1f}%)"
+
+    return pd.DataFrame(
+        [
+            {
+                "Variable": label,
+                "Overall, n (%)": summarize_missing(frame, column),
+                "Discovery 2008-2013, n (%)": summarize_missing(discovery, column),
+                "Later era 2014-2016, n (%)": summarize_missing(heldout, column),
+            }
+            for label, column in variables
+        ]
+    )
+
+
 def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     frame = clinical_frame()
@@ -320,6 +354,7 @@ def main() -> None:
         "table2_expert_performance.csv": expert_table(),
         "table3_clinical_validation.csv": clinical_table(),
         "figure_data_clinical_quartiles.csv": quartiles(frame),
+        "table4_clinical_missingness.csv": missingness_table(frame),
     }
     for filename, table in outputs.items():
         table.to_csv(TABLES / filename, index=False)

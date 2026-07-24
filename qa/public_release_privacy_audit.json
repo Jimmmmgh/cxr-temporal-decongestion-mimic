@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "date": "2026-07-24",
-  "files_scanned_before_audit_record": 88,
+  "files_scanned_before_audit_record": 89,
   "contains_restricted_patient_level_data": false,
   "forbidden_formats": [],
   "csv_files_with_direct_identifier_columns": [],
