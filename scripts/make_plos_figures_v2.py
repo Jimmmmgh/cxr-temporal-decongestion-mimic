@@ -347,7 +347,7 @@ def figure1() -> dict[str, object]:
     ax_b.text(
         0.41,
         0.12,
-        "Construct-validity target: exact interval net balance (mL/kg/h)",
+        "Construct-validity target: recorded net balance over exact interval (mL/kg/h)",
         ha="center",
         va="center",
         fontsize=7.5,
