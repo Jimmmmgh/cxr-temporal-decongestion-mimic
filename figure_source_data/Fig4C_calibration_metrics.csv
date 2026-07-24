@@ -1,0 +1,5 @@
+sensitivity,target,subset,model,metric,value,ci_low,ci_high,n,subjects
+primary,edema,all_expert,paired,multiclass_brier,0.4623792047317936,0.4238431783786907,0.5023256982228906,266,241
+primary,edema,all_expert,paired,top_label_ece,0.0774530052060647,,,266,241
+primary,pleural_effusion,all_expert,paired,multiclass_brier,0.5365587680260467,0.504564755199322,0.5670497443271818,411,370
+primary,pleural_effusion,all_expert,paired,top_label_ece,0.0409987646993485,,,411,370

@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "encoder": "microsoft/BiomedVLP-BioViL-T v1.0 (frozen)",
+  "label_source": "report",
+  "stable_device_training": true,
+  "clinical_subjects_excluded_from_training": true,
+  "weak_rows_before_clinical_exclusion": 61162,
+  "weak_rows_after_clinical_exclusion": 37975,
+  "expert_labels_used_for_training_or_selection": false,
+  "targets": {
+    "edema": {
+      "weak_rows": 2836,
+      "development_rows": 2405,
+      "validation_rows": 431,
+      "expert_rows": 266,
+      "expert_subject_overlap": 0,
+      "clinical_subject_overlap": 0,
+      "models": {
+        "paired": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "weight_decay": 0.001,
+          "validation_log_loss": 0.8906980623505455,
+          "best_epoch": 8,
+          "input_dimensions": 512,
+          "temperature": 1.1605361408120478,
+          "validation_log_loss_before_temperature_scaling": 0.8906980623505455,
+          "validation_log_loss_after_temperature_scaling": 0.887451518947942
+        },
+        "current_only": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "weight_decay": 0.001,
+          "validation_log_loss": 1.0336923465838834,
+          "best_epoch": 1,
+          "input_dimensions": 256,
+          "temperature": 1.2687474024348695,
+          "validation_log_loss_before_temperature_scaling": 1.0336923465838834,
+          "validation_log_loss_after_temperature_scaling": 1.0294035241765604
+        }
+      },
+      "paired_expert_macro_auroc": 0.8149009626916968,
+      "current_expert_macro_auroc": 0.6847785862645024
+    },
+    "pleural_effusion": {
+      "weak_rows": 4241,
+      "development_rows": 3584,
+      "validation_rows": 657,
+      "expert_rows": 411,
+      "expert_subject_overlap": 0,
+      "clinical_subject_overlap": 0,
+      "models": {
+        "paired": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "weight_decay": 0.001,
+          "validation_log_loss": 0.9384812094719285,
+          "best_epoch": 22,
+          "input_dimensions": 512,
+          "temperature": 1.2840138923944224,
+          "validation_log_loss_before_temperature_scaling": 0.9384812094719285,
+          "validation_log_loss_after_temperature_scaling": 0.9299426058271711
+        },
+        "current_only": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "weight_decay": 0.001,
+          "validation_log_loss": 1.0428145694127149,
+          "best_epoch": 6,
+          "input_dimensions": 256,
+          "temperature": 1.0694441311927736,
+          "validation_log_loss_before_temperature_scaling": 1.0428145694127149,
+          "validation_log_loss_after_temperature_scaling": 1.0425828791138723
+        }
+      },
+      "paired_expert_macro_auroc": 0.7471070899028266,
+      "current_expert_macro_auroc": 0.5962651992498244
+    }
+  }
+}

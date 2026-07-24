@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "model": "microsoft/BiomedVLP-BioViL-T v1.0",
+  "model_license": "MIT code; model card terms apply",
+  "frozen_encoder": true,
+  "input_size": 448,
+  "pair_count": 62455,
+  "new_pair_count": 23513,
+  "embedding_dimensions": 512,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "elapsed_seconds": 180.584,
+  "pairs_per_second": 130.206,
+  "output_sha256": "005f36917900ff0be6f32f73ffcab18f00f75357692d5291f0a2a16eaf65e06c",
+  "output": "data/restricted/biovilt_pair_embeddings.npz"
+}

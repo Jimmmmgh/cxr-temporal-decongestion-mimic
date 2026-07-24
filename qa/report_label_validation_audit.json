@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "rules_frozen_before_expert_validation": true,
+  "raw_report_text_persisted": false,
+  "derived_row_level_predictions_restricted": true,
+  "results": [
+    {
+      "target": "edema",
+      "expert_rows": 266,
+      "rule_covered_rows": 129,
+      "coverage": 0.4849624060150376,
+      "coverage_ci_low": 0.42554576089490836,
+      "coverage_ci_high": 0.5448072010444358,
+      "accuracy_when_covered": 0.9689922480620154,
+      "cohen_kappa_when_covered": 0.9523105360443623
+    },
+    {
+      "target": "pleural_effusion",
+      "expert_rows": 411,
+      "rule_covered_rows": 211,
+      "coverage": 0.51338199513382,
+      "coverage_ci_low": 0.46516053753215275,
+      "coverage_ci_high": 0.5613556164493483,
+      "accuracy_when_covered": 0.933649289099526,
+      "cohen_kappa_when_covered": 0.895868584320361
+    }
+  ]
+}

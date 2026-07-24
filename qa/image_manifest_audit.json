@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "unique_images": 87921,
+  "missing_images": 0,
+  "weak_pairs": 61162,
+  "expert_pairs": 1045,
+  "clinical_pairs": 5676
+}

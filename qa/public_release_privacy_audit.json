@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "date": "2026-07-24",
+  "files_scanned_before_audit_record": 88,
+  "contains_restricted_patient_level_data": false,
+  "forbidden_formats": [],
+  "csv_files_with_direct_identifier_columns": [],
+  "absolute_windows_paths": [],
+  "static_credential_literals": [],
+  "physionet_certification_number_occurrences": [],
+  "excluded_by_design": [
+    "raw radiographs and reports",
+    "patient-level tables and direct identifiers",
+    "embeddings and patient-level predictions",
+    "model weights",
+    "database files and credentials",
+    "local absolute paths, logs, process identifiers, and render caches"
+  ]
+}

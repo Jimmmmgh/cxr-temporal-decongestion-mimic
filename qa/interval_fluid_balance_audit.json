@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "primary_pairs": 2719,
+  "input_event_rows": 586011,
+  "output_event_rows": 542231,
+  "net_balance_nonmissing": 2690,
+  "net_balance_median_ml_kg_h": -0.33359691857904583,
+  "net_balance_iqr_ml_kg_h": [
+    -0.8389319729270724,
+    0.18313122262331455
+  ],
+  "elapsed_seconds": 4.51,
+  "definition": "Proportional mL input minus all recorded mL output between CXR timestamps, normalized by kg and hour."
+}

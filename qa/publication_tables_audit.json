@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "analysis_rows": 2672,
+  "discovery_rows": 1674,
+  "heldout_rows": 998,
+  "table_files": [
+    "figure_data_clinical_quartiles.csv",
+    "table1_clinical_characteristics.csv",
+    "table2_expert_performance.csv",
+    "table3_clinical_validation.csv"
+  ],
+  "contains_direct_identifiers": false
+}

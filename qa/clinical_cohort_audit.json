@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "all_pairs": 5676,
+  "all_subjects": 2406,
+  "all_stays": 2719,
+  "primary_pairs": 2719,
+  "primary_subjects": 2406,
+  "primary_stays": 2719,
+  "primary_edema_pairs": 1433,
+  "primary_effusion_pairs": 2131,
+  "primary_urine_efficiency_nonmissing": 2680,
+  "primary_creatinine_change_nonmissing": 2145,
+  "primary_respiratory_deescalations": 419,
+  "missing_images": 0
+}

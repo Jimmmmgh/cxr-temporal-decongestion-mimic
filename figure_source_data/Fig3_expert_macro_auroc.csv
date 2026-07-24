@@ -1,0 +1,7 @@
+sensitivity,target,subset,model,metric,value,ci_low,ci_high,n,subjects
+primary,edema,all_expert,paired,macro_auroc,0.8190639534450747,0.7802250503695923,0.8542377996073247,266,241
+primary,edema,all_expert,current_only,macro_auroc,0.6668993738357666,0.6163776915693093,0.7165723036134699,266,241
+primary,edema,all_expert,paired_minus_current,macro_auroc_difference,0.152164579609308,0.1095238905502795,0.1952558399165684,266,241
+primary,pleural_effusion,all_expert,paired,macro_auroc,0.7612488600385344,0.7236974353387592,0.7992117961549057,411,370
+primary,pleural_effusion,all_expert,current_only,macro_auroc,0.5940351196195548,0.5551690041159549,0.6375333241215978,411,370
+primary,pleural_effusion,all_expert,paired_minus_current,macro_auroc_difference,0.1672137404189796,0.1254637263934531,0.2097161253023665,411,370

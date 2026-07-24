@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "weak_candidate_pairs": 61162,
+  "weak_subjects": 14648,
+  "expert_rows": 1045,
+  "expert_subjects": 800,
+  "expert_subject_overlap_with_weak": 0,
+  "weak_class_counts": {
+    "edema": {
+      "stable": 6102,
+      "worsening": 5642,
+      "improving": 5293
+    },
+    "pleural_effusion": {
+      "stable": 15204,
+      "worsening": 9324,
+      "improving": 7339
+    }
+  },
+  "expert_class_counts": {
+    "edema": {
+      "worsening": 114,
+      "improving": 83,
+      "stable": 69
+    },
+    "pleural_effusion": {
+      "stable": 200,
+      "worsening": 131,
+      "improving": 80
+    }
+  },
+  "expert_same_view_rows": 881,
+  "missing_expert_images": 0,
+  "random_seed": 20260722
+}

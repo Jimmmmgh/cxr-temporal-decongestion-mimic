@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "analysis_rows": 2672,
+  "discovery_rows": 1674,
+  "heldout_rows": 998,
+  "primary_endpoint": "Adjusted interval net fluid balance (mL/kg/h) in held-out 2014-2016 era",
+  "primary_direction_pass": true,
+  "primary_ci_excludes_zero": true,
+  "primary_p_value": 0.00011091836916565903,
+  "heldout_mortality_direction_pass": true,
+  "heldout_mortality_ci_excludes_one": true,
+  "claim_boundary": "Era-separated observational validation; no causal treatment-effect claim.",
+  "score_column": "biovilt_report_clinicalholdout_stabledevice_fluid_decongestion_score",
+  "current_only_score_column": "biovilt_report_clinicalholdout_stabledevice_current_only_fluid_decongestion_score"
+}

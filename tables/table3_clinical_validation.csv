@@ -1,0 +1,8 @@
+Analysis,Population,Outcome,Adjusted effect per 0.5 score (95% CI),P value,n (patients)
+Paired temporal model,Discovery 2008-2013,"Net balance, mL/kg/h","-0.250 (-0.328, -0.173)",<.001,1674 (1475)
+Paired temporal model,Later era 2014-2016,"Net balance, mL/kg/h","-0.198 (-0.300, -0.095)",<.001,998 (901)
+Paired temporal model,Later era 2014-2016,"Fluid output, mL/kg/h","0.121 (0.044, 0.198)",.002,998 (901)
+Paired temporal model,"Later era, same view","Net balance, mL/kg/h","-0.197 (-0.299, -0.094)",<.001,995 (898)
+Paired temporal model,"Later era, stable device","Net balance, mL/kg/h","-0.103 (-0.225, 0.019)",.097,669 (626)
+Paired temporal model,"Later era, adjusted for current-only score","Net balance, mL/kg/h","-0.189 (-0.307, -0.070)",.002,998 (901)
+Current-image-only comparator,Later era 2014-2016,"Net balance, mL/kg/h","-0.222 (-0.388, -0.057)",.009,998 (901)

@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "encoder": "microsoft/BiomedVLP-BioViL-T v1.0 (frozen)",
+  "encoder_pretraining_domain": "MIMIC-CXR",
+  "pretraining_independent_evaluation": false,
+  "pretraining_independence_note": "The released BioViL-T encoder was pretrained on MIMIC-CXR and may have seen expert or clinical images without study-specific labels. Subject exclusion applies to downstream head fitting and selection only.",
+  "label_source": "report",
+  "stable_device_training": false,
+  "clinical_subjects_excluded_from_training": true,
+  "weak_rows_before_clinical_exclusion": 61162,
+  "weak_rows_after_clinical_exclusion": 37975,
+  "expert_labels_used_for_training_or_selection": false,
+  "targets": {
+    "edema": {
+      "weak_rows": 4086,
+      "development_rows": 3454,
+      "validation_rows": 632,
+      "expert_rows": 266,
+      "expert_subject_overlap": 0,
+      "clinical_subject_overlap": 0,
+      "models": {
+        "paired": {
+          "hidden": 128,
+          "dropout": 0.2,
+          "weight_decay": 0.0001,
+          "validation_log_loss": 0.8987156274650452,
+          "best_epoch": 4,
+          "input_dimensions": 512,
+          "temperature": 0.957088288667593,
+          "validation_log_loss_before_temperature_scaling": 0.8987156274650452,
+          "validation_log_loss_after_temperature_scaling": 0.8984715450151268
+        },
+        "current_only": {
+          "hidden": 256,
+          "dropout": 0.3,
+          "weight_decay": 0.001,
+          "validation_log_loss": 1.0258317847632805,
+          "best_epoch": 4,
+          "input_dimensions": 256,
+          "temperature": 1.064991861071133,
+          "validation_log_loss_before_temperature_scaling": 1.0258317847632805,
+          "validation_log_loss_after_temperature_scaling": 1.025560340539693
+        }
+      },
+      "paired_expert_macro_auroc": 0.8190639534450747,
+      "current_expert_macro_auroc": 0.6668993738357666
+    },
+    "pleural_effusion": {
+      "weak_rows": 6249,
+      "development_rows": 5280,
+      "validation_rows": 969,
+      "expert_rows": 411,
+      "expert_subject_overlap": 0,
+      "clinical_subject_overlap": 0,
+      "models": {
+        "paired": {
+          "hidden": 128,
+          "dropout": 0.2,
+          "weight_decay": 0.0001,
+          "validation_log_loss": 0.9334468913360235,
+          "best_epoch": 12,
+          "input_dimensions": 512,
+          "temperature": 1.1183373210673415,
+          "validation_log_loss_before_temperature_scaling": 0.9334468913360235,
+          "validation_log_loss_after_temperature_scaling": 0.9319127734795886
+        },
+        "current_only": {
+          "hidden": 128,
+          "dropout": 0.2,
+          "weight_decay": 0.0001,
+          "validation_log_loss": 1.0390734952559202,
+          "best_epoch": 5,
+          "input_dimensions": 256,
+          "temperature": 0.954561038799522,
+          "validation_log_loss_before_temperature_scaling": 1.0390734952559202,
+          "validation_log_loss_after_temperature_scaling": 1.0389663466463877
+        }
+      },
+      "paired_expert_macro_auroc": 0.7612488600385344,
+      "current_expert_macro_auroc": 0.5940351196195548
+    }
+  }
+}

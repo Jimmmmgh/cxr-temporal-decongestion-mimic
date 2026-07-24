@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "bootstrap_replicates": 2000,
+  "cluster_unit": "subject_id",
+  "expert_labels_used_for_tuning": false,
+  "study_specific_heldout_benchmark": true,
+  "pretraining_independent_evaluation": false,
+  "pretraining_independence_note": "BioViL-T was pretrained on MIMIC-CXR; only study-specific head fitting, calibration, and selection excluded benchmark labels and subjects.",
+  "primary_macro_auroc": {
+    "edema": {
+      "value": 0.8190639534450747,
+      "ci": [
+        0.7802250503695923,
+        0.8542377996073247
+      ],
+      "n": 266
+    },
+    "pleural_effusion": {
+      "value": 0.7612488600385344,
+      "ci": [
+        0.7236974353387592,
+        0.7992117961549057
+      ],
+      "n": 411
+    }
+  }
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or the aggregate results, please cite the associated article and this repository."
+title: "Temporal radiographic decongestion in MIMIC"
+type: software
+authors:
+  - family-names: Jin
+    given-names: Chaoyuan
+  - family-names: Dai
+    given-names: Qingxia
+  - family-names: Ren
+    given-names: Xingxing
+  - family-names: Shen
+    given-names: Jie
+    orcid: "https://orcid.org/0000-0003-2295-2603"
+repository-code: "https://github.com/Jimmmmgh/cxr-temporal-decongestion-mimic"
+date-released: 2026-07-24
+license: MIT
+version: 1.0.0

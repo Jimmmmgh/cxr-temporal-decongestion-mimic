@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "raw_report_text_persisted": false,
+  "candidate_subjects": 14648,
+  "candidate_studies": 61162,
+  "radiology_note_metadata_rows": 437704,
+  "candidate_note_texts_loaded": 63828,
+  "matched_studies": 56546,
+  "match_rate": 0.9245283018867925,
+  "median_absolute_time_difference_minutes": 12.8,
+  "edema_explicit_progression_rows": 8337,
+  "pleural_effusion_explicit_progression_rows": 11957,
+  "edema_class_counts": {
+    "worsening": 3180,
+    "improving": 3116,
+    "stable": 2041
+  },
+  "pleural_effusion_class_counts": {
+    "worsening": 5290,
+    "stable": 4425,
+    "improving": 2242
+  },
+  "elapsed_seconds": 15.21
+}

@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "version": "PLOS figures v2",
+  "generated_from": "Frozen aggregate CSV outputs only",
+  "restricted_patient_level_data_read": false,
+  "restricted_radiograph_pixels_included": false,
+  "target_width_inches": 6.81,
+  "typography": "Arial/Helvetica sans-serif, minimum designed text 6.8 pt",
+  "palette": "Okabe-Ito colorblind-safe with redundant markers",
+  "raster_submission_format": "RGB LZW TIFF, 600 dpi",
+  "vector_companions": "PDF with TrueType fonts",
+  "records": [
+    {
+      "figure": "Fig1",
+      "png": "Fig1.png",
+      "pdf": "Fig1.pdf",
+      "tiff": "Fig1.tif",
+      "preview_pixels": [
+        2004,
+        1463
+      ],
+      "tiff_pixels": [
+        4008,
+        2927
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    },
+    {
+      "figure": "Fig2",
+      "png": "Fig2.png",
+      "pdf": "Fig2.pdf",
+      "tiff": "Fig2.tif",
+      "preview_pixels": [
+        1955,
+        787
+      ],
+      "tiff_pixels": [
+        3911,
+        1576
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    },
+    {
+      "figure": "Fig3",
+      "png": "Fig3.png",
+      "pdf": "Fig3.pdf",
+      "tiff": "Fig3.tif",
+      "preview_pixels": [
+        1925,
+        861
+      ],
+      "tiff_pixels": [
+        3849,
+        1724
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    },
+    {
+      "figure": "Fig4",
+      "png": "Fig4.png",
+      "pdf": "Fig4.pdf",
+      "tiff": "Fig4.tif",
+      "preview_pixels": [
+        1913,
+        1844
+      ],
+      "tiff_pixels": [
+        3827,
+        3689
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    },
+    {
+      "figure": "Fig5",
+      "png": "Fig5.png",
+      "pdf": "Fig5.pdf",
+      "tiff": "Fig5.tif",
+      "preview_pixels": [
+        2051,
+        1497
+      ],
+      "tiff_pixels": [
+        4100,
+        2993
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    },
+    {
+      "figure": "Fig6",
+      "png": "Fig6.png",
+      "pdf": "Fig6.pdf",
+      "tiff": "Fig6.tif",
+      "preview_pixels": [
+        1983,
+        876
+      ],
+      "tiff_pixels": [
+        3968,
+        1753
+      ],
+      "tiff_dpi": 600,
+      "color_mode": "RGB",
+      "pdf_vector": true
+    }
+  ],
+  "source_data_files": [
+    "Fig1_study_design.csv",
+    "Fig2_report_label_validation.csv",
+    "Fig3_expert_macro_auroc.csv",
+    "Fig4A_confusion_counts.csv",
+    "Fig4B_calibration_bins.csv",
+    "Fig4C_calibration_metrics.csv",
+    "Fig5_net_balance_forest.csv",
+    "Fig6_later_era_quartiles.csv"
+  ],
+  "color_contact_sheet": "plos_figures_v2_contact_sheet_color.png",
+  "grayscale_contact_sheet": "plos_figures_v2_contact_sheet_grayscale.png",
+  "visual_review": "PASS after two layout iterations",
+  "grayscale_review": "PASS using redundant marker shapes and line encodings"
+}
