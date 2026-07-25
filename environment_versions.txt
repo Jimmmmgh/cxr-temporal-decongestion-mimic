@@ -4,6 +4,7 @@ Python 3.13.0
 PyTorch 2.13.0+cu130
 NumPy 2.4.3
 pandas 2.3.3
+pyarrow 25.0.0
 scikit-learn 1.8.0
 statsmodels 0.14.6
 SciPy 1.17.1
@@ -14,4 +15,3 @@ psycopg2 2.9.12
 Node.js 24.14.0
 docx 9.6.1
 Microsoft hi-ml commit b67c1d27c6b17d8e8ff01f8c507f3cabdb307388
-

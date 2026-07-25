@@ -75,6 +75,12 @@ To rebuild the current aggregate tables and figures after the frozen remediation
 python scripts/build_plos_v8_tables_figures.py --config config/plos_v8_build.json
 ```
 
+The public repository supports this aggregate build. The same configuration
+also preserves path names used by the private manuscript/submission workflow;
+controlled manuscript source files, author-only confirmations, and portal
+artifacts are intentionally not published here and are not required by the
+aggregate table-and-figure command.
+
 Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation_20260725/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts.
 
 ## Licensing

@@ -101,6 +101,31 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def project_relative(ctx: BuildContext, path: Path) -> str:
+    resolved = path.resolve()
+    if not resolved.is_relative_to(ctx.config.root):
+        raise RuntimeError(f"Output path escapes configured project root: {resolved}")
+    return resolved.relative_to(ctx.config.root).as_posix()
+
+
+def prepare_output_dirs(ctx: BuildContext) -> None:
+    """Remove only prior generated files from the configured output folders."""
+    targets = [
+        (ctx.tables_dir, {".csv"}),
+        (ctx.source_data_dir, {".csv"}),
+        (ctx.figures_dir, {".png", ".pdf", ".tif", ".tiff"}),
+    ]
+    for directory, suffixes in targets:
+        resolved = directory.resolve()
+        if not resolved.is_relative_to(ctx.config.root):
+            raise RuntimeError(
+                f"Configured output directory escapes project root: {resolved}"
+            )
+        for path in resolved.iterdir():
+            if path.is_file() and path.suffix.lower() in suffixes:
+                path.unlink()
+
+
 def configure_style() -> None:
     mpl.rcParams.update(
         {
@@ -2404,7 +2429,9 @@ def write_manifests(ctx: BuildContext, contact_sheet: Path) -> Path:
             "applied": "RGB LZW TIFF at 600 dpi; vector PDF and 300-dpi PNG companions",
         },
         "frozen_remediation": {
-            "manifest": str(ctx.config.path("remediation_manifest")),
+            "manifest": project_relative(
+                ctx, ctx.config.path("remediation_manifest")
+            ),
             "manifest_sha256": ctx.manifest_sha256,
             "generated_at_utc": ctx.manifest.get("generated_at_utc"),
             "source_commit": ctx.manifest.get("source_commit"),
@@ -2425,17 +2452,17 @@ def write_manifests(ctx: BuildContext, contact_sheet: Path) -> Path:
         },
         "tables": ctx.table_records,
         "table_manifest": {
-            "file": str(table_manifest_path),
+            "file": project_relative(ctx, table_manifest_path),
             "sha256": sha256(table_manifest_path),
         },
         "figure_source_data": ctx.source_records,
         "source_data_manifest": {
-            "file": str(source_manifest_path),
+            "file": project_relative(ctx, source_manifest_path),
             "sha256": sha256(source_manifest_path),
         },
         "figures": ctx.figure_records,
         "contact_sheet": {
-            "file": str(contact_sheet),
+            "file": project_relative(ctx, contact_sheet),
             "sha256": sha256(contact_sheet),
             "visual_review_status": "PENDING_INDEPENDENT_REVIEW",
         },
@@ -2562,6 +2589,7 @@ def main() -> None:
     configure_style()
     config = load_build_config(args.config)
     ctx = make_context(config)
+    prepare_output_dirs(ctx)
     data = load_all_data(ctx)
     build_tables(ctx, data)
     figure1(ctx, data)
@@ -2581,8 +2609,8 @@ def main() -> None:
                 "tables": len(ctx.table_records),
                 "figures": len(ctx.figure_records),
                 "source_data_files": len(ctx.source_records),
-                "audit": str(audit_path),
-                "contact_sheet": str(contact_sheet),
+                "audit": project_relative(ctx, audit_path),
+                "contact_sheet": project_relative(ctx, contact_sheet),
             },
             indent=2,
         )

@@ -4,6 +4,7 @@ numpy
 pandas
 pillow
 psycopg2-binary
+pyarrow
 pytest
 scikit-learn
 scipy
