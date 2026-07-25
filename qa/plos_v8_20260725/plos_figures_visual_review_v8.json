@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "PASS",
-  "reviewed_at_utc": "2026-07-25T11:05:40.7555444Z",
+  "reviewed_at_utc": "2026-07-25T14:02:01.2386029Z",
   "reviewer": "Codex independent visual review",
-  "remediation_manifest_sha256": "5961198154c4ecf859d98608eafd362e7acbdf00b44d0d38b9763d9114aa0e0c",
-  "figure_audit_sha256": "9cdc58cc70900ad0d877bbe8ad0374ef52c3fd8d715de5a803feddc893f357d0",
+  "remediation_manifest_sha256": "8b99763ae892f6e944221deb57a0862c5db55e4cc323f253ecfc838af7c182ed",
+  "figure_audit_sha256": "6240ff4c3664fce87c8129981eeab877486ba6538085088bb4a35c38eab26a69",
   "contact_sheet": {
     "file": "plos_figures_v8_contact_sheet.png",
     "sha256": "d68c2d0f12d948000073e033c8b5f873b76a6a90ed07e40eabd6b431d38c42be"

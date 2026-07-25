@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "PASS",
   "build_id": "plos_v8_20260725",
-  "generated_at_utc": "2026-07-25T13:13:24.538304+00:00",
+  "generated_at_utc": "2026-07-25T14:15:40.062785+00:00",
   "journal": "PLOS Digital Health",
   "official_figure_requirements_checked": {
     "source": "https://journals.plos.org/digitalhealth/s/submit-now",
@@ -13,29 +13,29 @@
   },
   "frozen_remediation": {
     "manifest": "remediation_20260725/remediation_manifest.json",
-    "manifest_sha256": "5961198154c4ecf859d98608eafd362e7acbdf00b44d0d38b9763d9114aa0e0c",
-    "generated_at_utc": "2026-07-25T11:05:01.352368Z",
-    "source_commit": "3c2e0f7517277021e58014e4dadd9b45edd5ff30",
+    "manifest_sha256": "8b99763ae892f6e944221deb57a0862c5db55e4cc323f253ecfc838af7c182ed",
+    "generated_at_utc": "2026-07-25T13:59:11.756165Z",
+    "source_commit": "39691000a9ccc9f92000daa92417981972f1966f",
     "declared_file_count": 48,
     "all_declared_hashes_verified_before_build": true,
     "used_aggregate_files": {
-      "results/calendar_era_inference_counts.csv": "e8ed3c555a6ce81d1795338d3b121769604f7f5aa521fdb0eba62ba9b31d8791",
-      "results/calendar_era_patient_overlap_counts.csv": "5c6c8221344f319dffee76076c6a4f238ae0b959afb80ddbd50b50b6134d78c6",
-      "results/calendar_later_characteristics.csv": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093",
-      "results/calendar_later_device_sensitivity.csv": "c2ec8fb6fb177a812e913a3ceb4875f6324d6a9fbb0b58cceab21ffe89437726",
-      "results/calendar_later_incremental_model_performance.csv": "af56d0e7692d0aac994c1e2f9d577ea3a1e1610cc6ef9fbb73b7cefac91855b8",
-      "results/calendar_later_incremental_model_summary.csv": "ce5a72f849a344f81421820ea74f4dec394073cbf496e4254bdc9f1798ab27f0",
-      "results/calendar_later_primary_remediation.csv": "3ba790293dfe8be4b5f3dbe4d1779c9760c4e86fe284db4685c6a38d999a8aa9",
-      "results/calendar_later_score_quartiles.csv": "3964289b0f6f2e5f6146b87c99ebbc016e98347490553862e672d035c3d64179",
-      "results/calendar_later_spline_test.csv": "24448e41d6cfde32f44eebdaad2fabdec9d962a9312334c851dca042e52b8584",
-      "results/comparator_ensemble_metrics.csv": "1ecf5183fca8e9f8e2ba933fa140aad923710c6faef630effc9f50a6c24d27c6",
-      "results/comparator_pairwise_differences.csv": "cff8d81777526cce9359c3d012382406fd4c4da9d4ca37aba66a3c5c80a7cbd7",
-      "results/comparator_seed_summary.csv": "d874c0692f91db4b608c0cd9222832a35d7e53df68eef890d5ba4bbaeb1a618f",
-      "results/cross_order_stress_differences.csv": "d74f24b5aee86ac07aa78d9cd809f72ffd5fa5e5ce04311db385903b330adb0d",
-      "results/cross_order_stress_ensemble_metrics.csv": "d08c7a80c55dc8f75d3b442d588bd3404e458a229e6da2be6e662ad08706b925",
-      "results/event_component_calendar_counts.csv": "ef50e623127abc2fdb28795e5079a4e1c4735cbb58ec07764e07daf9231a4423",
-      "results/expert_label_quality_stratified.csv": "1550ac2ad196239426bda1b7bba05d36df73582912ffb07cfa580cab0c759097",
-      "results/study_flow_counts.csv": "d2f54bb11cc8cbaf65176d7b179c86270543544edb882aa0e08097eeda711d2b"
+      "results/calendar_era_inference_counts.csv": "e16c30c5257ca68742ba0eabd597ab26211d90c17d5a5ee3d82bd128614ba65b",
+      "results/calendar_era_patient_overlap_counts.csv": "a1ec7f072f153e8937cf9d2efb54574c3271acdb5c194a7a99f6c004fc64ea58",
+      "results/calendar_later_characteristics.csv": "7c55d7f173616047de60531514187626bbe752add5975c68a01e126a4eca6dc3",
+      "results/calendar_later_device_sensitivity.csv": "45407ce9193f5742ac0ae8c68719588c7dfaa0280600436818ff0bcc84c29003",
+      "results/calendar_later_incremental_model_performance.csv": "29453214a46460b428ed336f609d27719d4bcee8f3391e80f7f00f0307ae1077",
+      "results/calendar_later_incremental_model_summary.csv": "5c3ab4a2089f0b7b2428bd1a0e60b0f3f1ac8d3f90be2daa2d5c05390b1a9f68",
+      "results/calendar_later_primary_remediation.csv": "1f6a92c7df4615b2878b09967ce5c448982ae5dc172300ae9fe5625c7a0db8eb",
+      "results/calendar_later_score_quartiles.csv": "12526e873e548b6eea651bbb7905cb8ec7fab69e565257f370e7cc4f9522334b",
+      "results/calendar_later_spline_test.csv": "a8b75e487d0f86589c447b555b82ec9413593cde55ad8b6f3d44f5376cd79d93",
+      "results/comparator_ensemble_metrics.csv": "abcabaef9ee7bf553cffa1c1a403b2928b648e0883478809038d8fe215680283",
+      "results/comparator_pairwise_differences.csv": "514fa89dd131be252ecc3c483b4d6d0c81b3a8697ea2b9bac1a6ab49963214ef",
+      "results/comparator_seed_summary.csv": "66cc668f01e48d261c894193898fa1bc383f447074626eec2d125dc9b36d6c15",
+      "results/cross_order_stress_differences.csv": "22493f65688d4d34f40a0486be2dfe5eab51082f2811882195c1de59a1b1fee8",
+      "results/cross_order_stress_ensemble_metrics.csv": "2a6c110c2115fa0d685696344daea964084e3799235f30f9d7ed41eb36f01c85",
+      "results/event_component_calendar_counts.csv": "e3ae0a09be9fc7660250816af29ce8453e49a9d6c41a79cb42010698699caab7",
+      "results/expert_label_quality_stratified.csv": "eadee6622d9a24b8d2d7de1a214b18a648acffab74c19adb563039de0f258715",
+      "results/study_flow_counts.csv": "058fcd9ea39108492cc0f3c261e1202252434378b68e4e77bb5736c7ac92b81b"
     }
   },
   "scope_boundaries": {
@@ -51,8 +51,8 @@
       "file": "table1_expert_performance.csv",
       "rows": 12,
       "columns": 7,
-      "sha256": "c92c6f116b62468c563826b11bb155cc2dd41df53e9bf26a9145e3c6468d2095",
-      "bytes": 1349,
+      "sha256": "c834ed86b5c65ae595d66c408e3a181172b30174cb76459dab80eaa46d0c55c8",
+      "bytes": 1336,
       "frozen_inputs": [
         "results/comparator_ensemble_metrics.csv"
       ],
@@ -62,8 +62,8 @@
       "file": "table2_clinical_characteristics.csv",
       "rows": 17,
       "columns": 4,
-      "sha256": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093",
-      "bytes": 1973,
+      "sha256": "7c55d7f173616047de60531514187626bbe752add5975c68a01e126a4eca6dc3",
+      "bytes": 1955,
       "frozen_inputs": [
         "results/calendar_later_characteristics.csv"
       ],
@@ -73,8 +73,8 @@
       "file": "table3_clinical_validation.csv",
       "rows": 9,
       "columns": 6,
-      "sha256": "ed07c2a6bbeba1f49e494e7e6e48bffa889698e2711b1b046267f897800a3bf9",
-      "bytes": 1416,
+      "sha256": "a7df3c85a1ffff2d97852fe4f64db9b000eb3fd64bc057171dadde333c5a4fa3",
+      "bytes": 1406,
       "frozen_inputs": [
         "results/calendar_later_primary_remediation.csv"
       ],
@@ -84,8 +84,8 @@
       "file": "source_expert_label_quality.csv",
       "rows": 6,
       "columns": 15,
-      "sha256": "28300a0f4f968d321feda34e50ae9671570293bbbd389546360ae21846574d66",
-      "bytes": 1795,
+      "sha256": "e2382274d4d0a6cce43c41bf61ad4a05cc82a2c5cd728ce82d8ada11ae875198",
+      "bytes": 1788,
       "frozen_inputs": [
         "results/expert_label_quality_stratified.csv"
       ],
@@ -95,8 +95,8 @@
       "file": "source_comparator_differences.csv",
       "rows": 10,
       "columns": 11,
-      "sha256": "a1cb16b6cc2fce7239228c445b91f36080464b59f471b43d4f2871891f389b2c",
-      "bytes": 1902,
+      "sha256": "42e281dc877f05d37c5c8e31d1812d63848c2bd72a49768bf359375638580937",
+      "bytes": 1891,
       "frozen_inputs": [
         "results/comparator_pairwise_differences.csv"
       ],
@@ -106,8 +106,8 @@
       "file": "source_calendar_later_sensitivities.csv",
       "rows": 12,
       "columns": 25,
-      "sha256": "3d3d0584e59efc4126ae2c9621cf1923656a24548712fe502754010745d02c64",
-      "bytes": 5942,
+      "sha256": "86c1d509c6532a0bd902eed44a45b90bc2f8ae50220179c2ddd2f2430e181c75",
+      "bytes": 5929,
       "frozen_inputs": [
         "results/calendar_later_primary_remediation.csv",
         "results/calendar_later_device_sensitivity.csv"
@@ -118,8 +118,8 @@
       "file": "source_oos_incremental_performance.csv",
       "rows": 8,
       "columns": 13,
-      "sha256": "22567c79b3d1542432d475db4dd0c2c236cfbd167ab6bf92ffa8d2b0fb4e4ca1",
-      "bytes": 2617,
+      "sha256": "4d79e1f2534bf773ff886b6c50d8415a5da7505c71ed0749438bbbe686ce2c45",
+      "bytes": 2608,
       "frozen_inputs": [
         "results/calendar_later_incremental_model_summary.csv"
       ],
@@ -129,8 +129,8 @@
       "file": "source_calendar_era_partition.csv",
       "rows": 3,
       "columns": 11,
-      "sha256": "903c318e6ab3fd0a8a889b402c2a749c6e864a407eb6440105b1504fd715f623",
-      "bytes": 505,
+      "sha256": "cd061c108c69777933e32f461d7931821576027072abaef8cb3a2e6f7d3b0269",
+      "bytes": 501,
       "frozen_inputs": [
         "results/calendar_era_inference_counts.csv",
         "results/event_component_calendar_counts.csv"
@@ -141,8 +141,8 @@
       "file": "source_time_order_stress.csv",
       "rows": 48,
       "columns": 16,
-      "sha256": "c92177bd2797af031d0d9150a0c98dd80aa8d17a42d630716e3a7caa629d71bc",
-      "bytes": 7788,
+      "sha256": "ecbbbb2e2fbdc5679b00173eac4b6b6ea541e5f24f86d5f74a812c3da08c97e4",
+      "bytes": 7739,
       "frozen_inputs": [
         "results/cross_order_stress_ensemble_metrics.csv",
         "results/cross_order_stress_differences.csv"
@@ -153,8 +153,8 @@
       "file": "source_comparator_seed_stability.csv",
       "rows": 48,
       "columns": 11,
-      "sha256": "fd1f62ad93a32add1b7793a770e3e21b832a670d1d9ba3f9c607bb17f9dfa499",
-      "bytes": 12469,
+      "sha256": "e27160c03682b161b2ef6797029f8f6a33f36ac4ca640b125923384536d5bc30",
+      "bytes": 12420,
       "frozen_inputs": [
         "results/comparator_seed_summary.csv"
       ],
@@ -163,15 +163,15 @@
   ],
   "table_manifest": {
     "file": "tables_plos_v8/tables_manifest.csv",
-    "sha256": "1ab522cbcb2d506afc284eb824c019f4c7c1860065269cace182bab386c6d5fc"
+    "sha256": "d67273bd20175a0e5bcb05809c555fb6c0be9fda5fe0dfb719e2dcfcfcf79b59"
   },
   "figure_source_data": [
     {
       "file": "Fig1A_analytical_roles.csv",
       "rows": 5,
       "columns": 6,
-      "sha256": "d9bf79928737f2f3a94f2bb11f8b1b3a9d2f31caf2d0b1ec9dd07023bff831cb",
-      "bytes": 762,
+      "sha256": "519e55ae344a0ba144db5124727c56a59c8b376cdac4940c5b62e3abeb821fd5",
+      "bytes": 756,
       "frozen_inputs": [
         "results/study_flow_counts.csv"
       ],
@@ -181,8 +181,8 @@
       "file": "Fig1B_clinical_filtering.csv",
       "rows": 6,
       "columns": 6,
-      "sha256": "62b581923b2af38b20e4e6d71e8851b742d1603e586525909452199c7bfe17d2",
-      "bytes": 886,
+      "sha256": "048455dd00c25a237c11463373930ff3b2fb3797073a6769119097fc4f00b57e",
+      "bytes": 879,
       "frozen_inputs": [
         "results/study_flow_counts.csv",
         "results/calendar_era_inference_counts.csv",
@@ -194,8 +194,8 @@
       "file": "Fig1B_patient_overlap.csv",
       "rows": 3,
       "columns": 4,
-      "sha256": "5c6c8221344f319dffee76076c6a4f238ae0b959afb80ddbd50b50b6134d78c6",
-      "bytes": 466,
+      "sha256": "a1ec7f072f153e8937cf9d2efb54574c3271acdb5c194a7a99f6c004fc64ea58",
+      "bytes": 462,
       "frozen_inputs": [
         "results/calendar_era_patient_overlap_counts.csv"
       ],
@@ -205,8 +205,8 @@
       "file": "Fig1C_possible_year_rule.csv",
       "rows": 3,
       "columns": 8,
-      "sha256": "5e2db182007f2681628a23a6664ddec58014617491e984025c93746817152b05",
-      "bytes": 757,
+      "sha256": "e742c57ed4255c376abeadf77e98feacb6e399b175ef98d33aa2a15a1e220ba8",
+      "bytes": 753,
       "frozen_inputs": [
         "results/study_flow_counts.csv",
         "results/calendar_era_inference_counts.csv",
@@ -218,8 +218,8 @@
       "file": "Fig2_expert_label_quality.csv",
       "rows": 6,
       "columns": 25,
-      "sha256": "a8335904fd372238769ff1c77b875a6d7321b1cf4916c7fe58dfd80372f2b29a",
-      "bytes": 3071,
+      "sha256": "64a73169356d92193173fb87bca892e0331b84c610e2b38958e5a6fa4f2c0e02",
+      "bytes": 3064,
       "frozen_inputs": [
         "results/expert_label_quality_stratified.csv"
       ],
@@ -229,8 +229,8 @@
       "file": "Fig3_comparator_macro_auroc.csv",
       "rows": 12,
       "columns": 10,
-      "sha256": "bf2edefbb66cac62d1a0c03e87e73f25938d3186e0d461dee7125e74216a495a",
-      "bytes": 1672,
+      "sha256": "e0039ce0ec7eeef0d5f26b401d8bb7dca4e715133d36b3fedebe789a676c76ad",
+      "bytes": 1659,
       "frozen_inputs": [
         "results/comparator_ensemble_metrics.csv"
       ],
@@ -240,8 +240,8 @@
       "file": "Fig4A_comparator_differences.csv",
       "rows": 10,
       "columns": 11,
-      "sha256": "bed75c17509a9a23f539b0d7d7b10edbdc3564b90bf2473da1dad101e0dc8d57",
-      "bytes": 1817,
+      "sha256": "4cade39674df6ed69d01c9709e4a8cedb2e96092e5dc7a0517d40e1816b3dc19",
+      "bytes": 1806,
       "frozen_inputs": [
         "results/comparator_pairwise_differences.csv"
       ],
@@ -251,8 +251,8 @@
       "file": "Fig4B_seed_stability.csv",
       "rows": 12,
       "columns": 11,
-      "sha256": "2241f915dfe20ce633e69bee28cda73594eb801ff431bc45da7a28b36dd05256",
-      "bytes": 3167,
+      "sha256": "2f62f5fefc3ed090f51c30999e918a734a811a63ffcf8acb81cf129a1e4a90a0",
+      "bytes": 3154,
       "frozen_inputs": [
         "results/comparator_seed_summary.csv"
       ],
@@ -262,8 +262,8 @@
       "file": "Fig5A_B_calendar_later_remediation.csv",
       "rows": 9,
       "columns": 22,
-      "sha256": "58b405d956fae9bd9ac995b70849280922f646f088195044bf1aef2ee7d9160e",
-      "bytes": 4045,
+      "sha256": "a7f95c24463811ce3f96c6f14096ee2eb1fa3666d3596061611a20c06479d0f2",
+      "bytes": 4035,
       "frozen_inputs": [
         "results/calendar_later_primary_remediation.csv"
       ],
@@ -273,8 +273,8 @@
       "file": "Fig5C_calendar_later_device_sensitivity.csv",
       "rows": 3,
       "columns": 16,
-      "sha256": "954aa4f4c516481113fb47c357afd9c9a3b3c154ab33e4d15b393eb67e682daa",
-      "bytes": 1594,
+      "sha256": "9d7481634fae7970ae01b927a8e1520cc4b1206d5d9e11f810a0da719b806a9c",
+      "bytes": 1590,
       "frozen_inputs": [
         "results/calendar_later_device_sensitivity.csv"
       ],
@@ -284,8 +284,8 @@
       "file": "Fig6A_score_quartiles.csv",
       "rows": 4,
       "columns": 13,
-      "sha256": "575291c56dbc99155c92f8278099656283490719fbeaa4bf98eb23a61bf04614",
-      "bytes": 1089,
+      "sha256": "6770cea9e452ee057157e6fdd1fdb5caade5eec80cca679fee9f74b6106e233a",
+      "bytes": 1084,
       "frozen_inputs": [
         "results/calendar_later_score_quartiles.csv"
       ],
@@ -295,8 +295,8 @@
       "file": "Fig6B_spline_test.csv",
       "rows": 1,
       "columns": 15,
-      "sha256": "6769e0841c6fe7af19df0910cc1c9ff9f053e3bcb2ba9522c30ca07c6875ed7e",
-      "bytes": 576,
+      "sha256": "3c2838eb3f2995ba8f04d784269f76e48a4231c615404efc592021e8626a5e50",
+      "bytes": 574,
       "frozen_inputs": [
         "results/calendar_later_spline_test.csv"
       ],
@@ -306,8 +306,8 @@
       "file": "Fig6C_oos_incremental_r2.csv",
       "rows": 3,
       "columns": 12,
-      "sha256": "d00f9527673b06bf7771630af855d8dfe0356bdb151ae35ca482c00b1b90a1a2",
-      "bytes": 872,
+      "sha256": "4848ff5781e2205978b029156fb8345b8a9d8650628378546543093855021dbe",
+      "bytes": 868,
       "frozen_inputs": [
         "results/calendar_later_incremental_model_summary.csv"
       ],
@@ -317,8 +317,8 @@
       "file": "Fig6C_oos_incremental_split_metrics.csv",
       "rows": 40,
       "columns": 21,
-      "sha256": "b635d701c79dffe0b849d4c95fbbb6f0b5a5bbb8da9a61db87ac920f1100accc",
-      "bytes": 13285,
+      "sha256": "3baf1a8c8697be9f3fc0c8826e00ac5a214310fd51198af80254c2a4327265ff",
+      "bytes": 13244,
       "frozen_inputs": [
         "results/calendar_later_incremental_model_performance.csv"
       ],
@@ -328,8 +328,8 @@
       "file": "Fig6D_time_order_stress_metrics.csv",
       "rows": 6,
       "columns": 9,
-      "sha256": "0c2926974bd933b94c05e984393c5221481554433e209c6b845dbd471217f29a",
-      "bytes": 960,
+      "sha256": "1d8689c846f9d1e2cb105ae4834cb1a45dff484d8260f823bb2782d6290e6161",
+      "bytes": 953,
       "frozen_inputs": [
         "results/cross_order_stress_ensemble_metrics.csv"
       ],
@@ -339,8 +339,8 @@
       "file": "Fig6D_time_order_stress_differences.csv",
       "rows": 8,
       "columns": 10,
-      "sha256": "18400d6e85778f3e05c8822cfa6ab7f6440bc60c0b1b82b333a2d95e7f8faa45",
-      "bytes": 1608,
+      "sha256": "f1288f2f89d6f3930134b34ec8581d06c8ce4dbd5a7b5dbafd621dd9e3869e4d",
+      "bytes": 1599,
       "frozen_inputs": [
         "results/cross_order_stress_differences.csv"
       ],
@@ -349,7 +349,7 @@
   ],
   "source_data_manifest": {
     "file": "figure_source_data_plos_v4/source_data_manifest.csv",
-    "sha256": "c38fea6b45a35b581ee8c4e26c206842b3f17296892f017eab364e29a8d6c34b"
+    "sha256": "996c8a4177c01511b56d70bc56c8ed31fbf36f0c9967114e8c41717ced6dee92"
   },
   "figures": [
     {
