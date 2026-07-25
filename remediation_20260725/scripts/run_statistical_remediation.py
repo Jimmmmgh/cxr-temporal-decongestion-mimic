@@ -12,7 +12,6 @@ import json
 import math
 import os
 import platform
-import subprocess
 import sys
 from pathlib import Path
 from typing import Iterable
@@ -913,15 +912,6 @@ def anchor_year_audit(scored: pd.DataFrame) -> dict[str, object]:
 
 
 def source_field_audit(scored: pd.DataFrame) -> tuple[dict[str, object], pd.DataFrame]:
-    physionet_root = PROJECT.parents[1]
-    search = subprocess.run(
-        ["rg", "--files", str(physionet_root)],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
     event_names = {
         "outputevents.csv",
         "outputevents.csv.gz",
@@ -936,16 +926,29 @@ def source_field_audit(scored: pd.DataFrame) -> tuple[dict[str, object], pd.Data
         "patients.csv.gz",
         "patients.parquet",
     }
-    local_event_files = [
-        line
-        for line in search.stdout.splitlines()
-        if Path(line).name.lower() in event_names
-        and (
-            "mimiciv" in line.lower()
-            or "mimic-iv" in line.lower()
-            or "mimic_iv" in line.lower()
-        )
-    ]
+    local_event_files: list[str] = []
+    configured_root = os.environ.get("PHYSIONET_DATA_ROOT") or os.environ.get(
+        "MIMIC_IV_ROOT"
+    )
+    local_event_scan_status = "NOT_RUN_NO_DATA_ROOT_CONFIGURED"
+    if configured_root:
+        physionet_root = Path(configured_root).expanduser().resolve()
+        if physionet_root.is_dir():
+            local_event_scan_status = "COMPLETE"
+            for path in physionet_root.rglob("*"):
+                if not path.is_file() or path.name.lower() not in event_names:
+                    continue
+                relative = path.relative_to(physionet_root).as_posix()
+                lower = relative.lower()
+                if (
+                    "mimiciv" in lower
+                    or "mimic-iv" in lower
+                    or "mimic_iv" in lower
+                ):
+                    local_event_files.append(relative)
+        else:
+            local_event_scan_status = "CONFIGURED_DATA_ROOT_NOT_FOUND"
+    local_event_files.sort()
     output_sql = (PROJECT / "scripts" / "extract_interval_fluid_balance.py").read_text(
         encoding="utf-8"
     )
@@ -970,6 +973,7 @@ def source_field_audit(scored: pd.DataFrame) -> tuple[dict[str, object], pd.Data
         "database_password_environment_loaded": bool(
             os.getenv("PHYSIONET_PGPASSWORD") or os.getenv("PGPASSWORD")
         ),
+        "local_event_file_scan_status": local_event_scan_status,
         "local_event_level_files_found": local_event_files,
         "event_level_output_itemid_available_in_restricted_data": "itemid"
         in columns_lower,

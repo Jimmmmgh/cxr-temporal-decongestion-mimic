@@ -38,9 +38,11 @@ From the repository root:
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
+$env:MIMIC_CXR_ROOT='PATH_TO_MIMIC_CXR_JPG'
+$env:PHYSIONET_DATA_ROOT='PATH_TO_OPTIONAL_LOCAL_PHYSIONET_FILES'
 python remediation_20260725\scripts\extract_temporal_comparator_embeddings.py
-python remediation_20260725\scripts\extract_interval_output_components.py
 python remediation_20260725\scripts\extract_temporal_era_mapping.py
+python remediation_20260725\scripts\extract_interval_output_components.py
 python remediation_20260725\scripts\run_statistical_remediation.py
 python remediation_20260725\scripts\run_comparator_analysis.py
 python remediation_20260725\scripts\run_cross_order_stress_test.py

@@ -1,7 +1,30 @@
 # PLOS v8 build and QA workflow
 
-This workflow creates new v8 artifacts and never overwrites the frozen v7 package.
-All commands are run from the project root.
+## Public-clone scope
+
+The public clone contains the aggregate remediation outputs, their manifest,
+the aggregate table-and-figure builder, and public integrity tests. The
+supported public commands are:
+
+```powershell
+python scripts/build_plos_v8_tables_figures.py --config config/plos_v8_build.json
+python -m pytest remediation_20260725\tests -q
+python -m pytest tests\test_public_release.py -q
+```
+
+The remainder of this document records the author-internal submission
+workflow. It is intentionally not runnable from the public clone because
+manuscript source files, author-only ethics confirmations, submission
+templates, and portal artifacts are not published. In particular,
+`audit_plos_submission.py --phase config`, DOCX generation, native Word
+rendering, upload-manifest generation, release packaging, and
+`tests/test_plos_v8_build_infrastructure.py` require the private author
+workspace.
+
+## Author-internal workflow
+
+This workflow creates new v8 artifacts and never overwrites the frozen v7
+package. All commands below are run from the author project root.
 
 ## 1. Freeze remediation results
 
@@ -90,9 +113,9 @@ default and lists one manuscript, S1 Appendix, cover letter, STROBE file, CLAIM
 file or honest reporting map, official Human Participants Checklist, and six
 TIFF figures.
 
-## Verification
+## Author-internal verification
 
-Infrastructure-only tests:
+Infrastructure-only tests (not included in the public clone):
 
 ```powershell
 pytest -q tests/test_plos_v8_build_infrastructure.py

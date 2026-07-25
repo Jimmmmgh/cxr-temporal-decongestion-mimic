@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import os
 import platform
 import sys
 from pathlib import Path
@@ -41,7 +42,12 @@ QA = REMEDIATION / "qa"
 RESULTS.mkdir(parents=True, exist_ok=True)
 QA.mkdir(parents=True, exist_ok=True)
 
-MIMIC_CXR_ROOT = PROJECT.parents[1] / "MIMIC-CXR-JPG-2.1.0"
+MIMIC_CXR_ROOT = Path(
+    os.environ.get(
+        "MIMIC_CXR_ROOT",
+        PROJECT.parents[1] / "MIMIC-CXR-JPG-2.1.0",
+    )
+)
 METADATA_CSV = MIMIC_CXR_ROOT / "mimic-cxr-2.0.0-metadata.csv.gz"
 SEEDS = list(range(20260721, 20260726))
 BOOTSTRAP_REPLICATES = 2000

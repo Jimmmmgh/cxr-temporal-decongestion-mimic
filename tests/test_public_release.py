@@ -124,3 +124,26 @@ def test_superseded_current_output_directories_are_absent():
     assert not (ROOT / "tables").exists()
     assert not (ROOT / "figure_source_data").exists()
     assert not (ROOT / "figures").exists()
+
+
+def test_clean_reproduction_has_no_undeclared_ripgrep_dependency():
+    source = (
+        ROOT
+        / "remediation_20260725"
+        / "scripts"
+        / "run_statistical_remediation.py"
+    ).read_text(encoding="utf-8")
+    assert '["rg", "--files"' not in source
+    assert "PROJECT.parents[1]" not in source
+    assert '"PHYSIONET_DATA_ROOT"' in source
+
+
+def test_comparator_respects_configured_mimic_cxr_root():
+    source = (
+        ROOT
+        / "remediation_20260725"
+        / "scripts"
+        / "run_comparator_analysis.py"
+    ).read_text(encoding="utf-8")
+    assert 'os.environ.get(' in source
+    assert '"MIMIC_CXR_ROOT"' in source
