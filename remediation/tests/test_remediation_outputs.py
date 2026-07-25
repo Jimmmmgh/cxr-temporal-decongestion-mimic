@@ -353,11 +353,11 @@ def test_prespecified_clinical_outcomes_are_traceable() -> None:
         "readmission_30d",
     }
     non_creatinine = frame.loc[~frame["endpoint"].eq("creatinine_change")]
-    assert non_creatinine["n"].eq(2663).all()
-    assert non_creatinine["subjects"].eq(2368).all()
+    assert non_creatinine["n"].eq(2655).all()
+    assert non_creatinine["subjects"].eq(2360).all()
     creatinine = frame.set_index("endpoint").loc["creatinine_change"]
-    assert int(creatinine["n"]) == 2104
-    assert int(creatinine["subjects"]) == 1901
+    assert int(creatinine["n"]) == 2098
+    assert int(creatinine["subjects"]) == 1895
     assert creatinine["ci_low"] < 0 < creatinine["ci_high"]
     primary = frame.set_index("endpoint").loc["urine_efficiency_ml_kg_mg"]
     respiratory = frame.set_index("endpoint").loc["respiratory_deescalation"]
@@ -367,6 +367,7 @@ def test_prespecified_clinical_outcomes_are_traceable() -> None:
     assert frame["source_file"].eq(
         "results/clinical_associations_biovilt_report.csv"
     ).all()
+    assert frame["source_row"].tolist() == list(range(9, 15))
 
 
 def test_calendar_later_missingness_matches_supplement() -> None:

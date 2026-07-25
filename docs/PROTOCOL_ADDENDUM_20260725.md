@@ -50,7 +50,12 @@ contained 1,422 pairs from 1,280 patients.
 
 The archived clinical analysis estimated in-hospital death, whereas the
 original plan used the wording “ICU mortality”; these definitions are not
-treated as interchangeable. The frozen remediation manifest records hashes of
+treated as interchangeable. The archived q values for secondary and
+exploratory clinical outcomes came from a global Benjamini-Hochberg family
+across all modeled outcome-by-subset combinations, rather than a family
+restricted to the five nonprimary outcomes displayed in Table S11. They are
+therefore labeled as archived broader-family q values; the urine-efficiency
+primary gate used its nominal P value. The frozen remediation manifest records hashes of
 the aggregate analysis outputs and the exact public code commit used for the
 final build. Controlled radiographs, reports, clinical rows, identifiers,
 embeddings, predictions, and model files are not redistributed.
