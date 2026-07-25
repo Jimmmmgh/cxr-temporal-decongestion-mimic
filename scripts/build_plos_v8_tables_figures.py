@@ -101,6 +101,10 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_json_lf(path: Path, payload: object) -> None:
+    path.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+
+
 def project_relative(ctx: BuildContext, path: Path) -> str:
     resolved = path.resolve()
     if not resolved.is_relative_to(ctx.config.root):
@@ -250,7 +254,9 @@ def write_source_data(
     description: str,
 ) -> Path:
     path = ctx.source_data_dir / name
-    frame.to_csv(path, index=False, encoding="utf-8")
+    frame.to_csv(
+        path, index=False, encoding="utf-8", lineterminator="\n"
+    )
     ctx.source_records.append(
         {
             "file": name,
@@ -273,7 +279,9 @@ def write_table(
     description: str,
 ) -> Path:
     path = ctx.tables_dir / name
-    frame.to_csv(path, index=False, encoding="utf-8")
+    frame.to_csv(
+        path, index=False, encoding="utf-8", lineterminator="\n"
+    )
     ctx.table_records.append(
         {
             "file": name,
@@ -2365,11 +2373,21 @@ def build_contact_sheet(ctx: BuildContext) -> Path:
 def write_manifests(ctx: BuildContext, contact_sheet: Path) -> Path:
     source_manifest = pd.DataFrame(ctx.source_records)
     source_manifest_path = ctx.source_data_dir / "source_data_manifest.csv"
-    source_manifest.to_csv(source_manifest_path, index=False, encoding="utf-8")
+    source_manifest.to_csv(
+        source_manifest_path,
+        index=False,
+        encoding="utf-8",
+        lineterminator="\n",
+    )
 
     table_manifest = pd.DataFrame(ctx.table_records)
     table_manifest_path = ctx.tables_dir / "tables_manifest.csv"
-    table_manifest.to_csv(table_manifest_path, index=False, encoding="utf-8")
+    table_manifest.to_csv(
+        table_manifest_path,
+        index=False,
+        encoding="utf-8",
+        lineterminator="\n",
+    )
 
     expected_sources = {
         "results/study_flow_counts.csv",
@@ -2469,7 +2487,7 @@ def write_manifests(ctx: BuildContext, contact_sheet: Path) -> Path:
         "findings": findings,
     }
     audit_path = ctx.qa_dir / "plos_tables_figures_v8_audit.json"
-    audit_path.write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    write_json_lf(audit_path, audit)
     if findings:
         raise RuntimeError(
             "PLOS v8 table/figure audit failed: " + "; ".join(findings)

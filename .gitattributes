@@ -1,0 +1,17 @@
+# Keep text artifacts byte-stable across Windows, macOS, and Linux checkouts.
+# The remediation manifest hashes CSV and JSON files exactly, so Git must not
+# rewrite their line endings during clone or checkout.
+*.cff text eol=lf
+*.csv text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+
+*.pdf binary
+*.png binary
+*.tif binary

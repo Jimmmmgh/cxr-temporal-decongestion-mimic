@@ -27,6 +27,18 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def normalize_text_lf(path: Path) -> None:
+    """Make byte-level aggregate hashes independent of checkout platform."""
+    data = path.read_bytes()
+    normalized = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    if normalized != data:
+        path.write_bytes(normalized)
+
+
+def write_json_lf(path: Path, payload: object) -> None:
+    path.write_bytes((json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+
+
 def source_commit() -> str:
     candidates = [
         PROJECT,
@@ -69,6 +81,8 @@ def result(path: str, analysis: str) -> pd.Series:
 def main() -> None:
     generated_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     base_files = aggregate_files(include_internal_manifest=False)
+    for path in base_files:
+        normalize_text_lf(path)
     internal = {
         "schema_version": 1,
         "generated_at_utc": generated_at,
@@ -81,9 +95,7 @@ def main() -> None:
             for path in base_files
         },
     }
-    INTERNAL_MANIFEST.write_text(
-        json.dumps(internal, indent=2), encoding="utf-8"
-    )
+    write_json_lf(INTERNAL_MANIFEST, internal)
 
     clinical = result(
         "clinical_robustness_associations.csv",
@@ -793,9 +805,7 @@ def main() -> None:
             ],
         },
     }
-    MANIFEST.write_text(
-        json.dumps(manifest, indent=2), encoding="utf-8"
-    )
+    write_json_lf(MANIFEST, manifest)
     print(
         json.dumps(
             {
