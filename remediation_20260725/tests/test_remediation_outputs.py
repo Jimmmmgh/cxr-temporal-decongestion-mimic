@@ -224,6 +224,33 @@ def test_temporal_and_event_field_boundaries_are_explicit() -> None:
     assert fields["supplemental_database_requery_available"] is True
 
 
+def test_source_field_audit_accepts_standard_mimic_iv_root(
+    monkeypatch, tmp_path: Path
+) -> None:
+    from remediation_20260725.scripts import run_statistical_remediation
+
+    mimic_root = tmp_path / "mimiciv"
+    (mimic_root / "icu").mkdir(parents=True)
+    (mimic_root / "hosp").mkdir()
+    (mimic_root / "icu" / "outputevents.csv.gz").touch()
+    (mimic_root / "hosp" / "patients.csv.gz").touch()
+    (mimic_root / "icu" / "chartevents.csv.gz").touch()
+
+    outside_root = tmp_path / "outside"
+    outside_root.mkdir()
+    (outside_root / "procedureevents.csv.gz").touch()
+
+    monkeypatch.delenv("PHYSIONET_DATA_ROOT", raising=False)
+    monkeypatch.setenv("MIMIC_IV_ROOT", str(mimic_root))
+    audit, _ = run_statistical_remediation.source_field_audit(pd.DataFrame())
+
+    assert audit["local_event_file_scan_status"] == "COMPLETE"
+    assert audit["local_event_level_files_found"] == [
+        "hosp/patients.csv.gz",
+        "icu/outputevents.csv.gz",
+    ]
+
+
 def test_event_component_and_calendar_sensitivities() -> None:
     frame = pd.read_csv(
         RESULTS / "event_component_calendar_sensitivity.csv"
