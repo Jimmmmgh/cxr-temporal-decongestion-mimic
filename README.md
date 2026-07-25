@@ -81,7 +81,7 @@ controlled manuscript source files, author-only confirmations, and portal
 artifacts are intentionally not published here and are not required by the
 aggregate table-and-figure command.
 
-Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation_20260725/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts.
+Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation_20260725/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts. Exact stage order, controlled prerequisites, and the distinction between database requery and the author-only restricted-snapshot reuse option are documented in `remediation_20260725/README.md`.
 
 ## Licensing
 
