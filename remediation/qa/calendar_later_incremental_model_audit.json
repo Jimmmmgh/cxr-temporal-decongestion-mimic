@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "cohort": {
+    "definition": "Entire possible original-calendar interval is 2014 or later.",
+    "n_pairs": 1422,
+    "subjects": 1280
+  },
+  "split_contract": {
+    "method": "GroupShuffleSplit",
+    "n_splits": 10,
+    "test_size": 0.2,
+    "seeds": [
+      20260725,
+      20260726,
+      20260727,
+      20260728,
+      20260729,
+      20260730,
+      20260731,
+      20260732,
+      20260733,
+      20260734
+    ],
+    "unit": "subject_id",
+    "splits": [
+      {
+        "split": 1,
+        "seed": 20260725,
+        "n_train": 1139,
+        "n_test": 283,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 2,
+        "seed": 20260726,
+        "n_train": 1126,
+        "n_test": 296,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 3,
+        "seed": 20260727,
+        "n_train": 1136,
+        "n_test": 286,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 4,
+        "seed": 20260728,
+        "n_train": 1141,
+        "n_test": 281,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 5,
+        "seed": 20260729,
+        "n_train": 1134,
+        "n_test": 288,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 6,
+        "seed": 20260730,
+        "n_train": 1132,
+        "n_test": 290,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 7,
+        "seed": 20260731,
+        "n_train": 1142,
+        "n_test": 280,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 8,
+        "seed": 20260732,
+        "n_train": 1135,
+        "n_test": 287,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 9,
+        "seed": 20260733,
+        "n_train": 1132,
+        "n_test": 290,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      },
+      {
+        "split": 10,
+        "seed": 20260734,
+        "n_train": 1140,
+        "n_test": 282,
+        "train_subjects": 1024,
+        "test_subjects": 256,
+        "subject_overlap": 0
+      }
+    ]
+  },
+  "feature_contract": {
+    "numeric_adjusters": [
+      "age",
+      "edema",
+      "pleural_effusion",
+      "baseline_creatinine",
+      "baseline_bun",
+      "mbp_mean_6h",
+      "baseline_support_level",
+      "support_devices",
+      "followup_support_devices",
+      "weight_kg",
+      "log1p_loop_equivalent_between_cxrs",
+      "interval_hours"
+    ],
+    "categorical_adjusters": [
+      "gender",
+      "first_careunit",
+      "view_position"
+    ],
+    "loop_equivalent_transform": "log1p applied before fold-specific median imputation",
+    "numeric_missingness": "training-fold median imputation with missingness indicators",
+    "categorical_missingness": "training-fold Unknown category and one-hot encoding",
+    "score_variants": {
+      "covariates": [],
+      "covariates_plus_current": [
+        "biovilt_report_clinicalholdout_current_only_fluid_decongestion_score"
+      ],
+      "covariates_plus_paired": [
+        "biovilt_report_clinicalholdout_fluid_decongestion_score"
+      ],
+      "covariates_plus_both": [
+        "biovilt_report_clinicalholdout_current_only_fluid_decongestion_score",
+        "biovilt_report_clinicalholdout_fluid_decongestion_score"
+      ]
+    }
+  },
+  "range_contract": "The 2.5th and 97.5th percentiles are empirical ranges across ten splits, not confidence intervals.",
+  "checks": {
+    "cohort_is_calendar_later_unambiguous": true,
+    "cohort_n_pairs_is_1422": true,
+    "cohort_subjects_is_1280": true,
+    "all_later_rows_have_required_outcome_and_scores": true,
+    "pair_keys_are_unique": true,
+    "ten_splits_present": true,
+    "expected_seed_sequence": true,
+    "four_models_per_split": true,
+    "all_split_subject_overlaps_zero": true,
+    "all_split_rows_partition_full_cohort": true,
+    "all_split_subjects_partition_full_cohort": true,
+    "raw_loop_dose_excluded_from_model_features": true,
+    "log1p_loop_dose_in_model_features": true,
+    "log1p_values_exact": true,
+    "summary_uses_empirical_ranges_not_ci": true,
+    "all_output_metrics_finite": true
+  },
+  "outputs": {
+    "results/calendar_later_incremental_model_performance.csv": "af56d0e7692d0aac994c1e2f9d577ea3a1e1610cc6ef9fbb73b7cefac91855b8",
+    "results/calendar_later_incremental_model_summary.csv": "ce5a72f849a344f81421820ea74f4dec394073cbf496e4254bdc9f1798ab27f0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "DATABASE_SUPPLEMENT_AVAILABLE",
+  "exact_anchor_year_available": false,
+  "anchor_age_available": false,
+  "supplemental_anchor_year_mapping_available": true,
+  "supplemental_mapping_path": "remediation_20260725/data/restricted/temporal_era_mapping.parquet",
+  "available_temporal_fields": [
+    "anchor_year_group",
+    "cxr_time",
+    "followup_cxr_time",
+    "intime",
+    "outtime"
+  ],
+  "anchor_year_groups": {
+    "2014 - 2016": 2201,
+    "2011 - 2013": 2126,
+    "2008 - 2010": 1349
+  },
+  "subjects_with_more_than_one_anchor_group": 0,
+  "shifted_cxr_year_min": 2110,
+  "shifted_cxr_year_max": 2207,
+  "exact_real_calendar_year_reconstructible": false,
+  "reason": "The restricted parquet preserves the three-year anchor_year_group but not patients.anchor_year or anchor_age. Shifted event dates alone cannot recover an exact real calendar year. The database supplement combines patients.anchor_year with the group bounds to recover a possible three-year original-calendar interval.",
+  "permitted_inference": "With the supplement, classify only pairs whose complete possible year interval lies before or after the 2013/2014 boundary; retain boundary-crossing pairs as ambiguous."
+}

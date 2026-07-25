@@ -1,0 +1,22 @@
+{
+  "status": "PREEXISTING_RESTRICTED_SNAPSHOT_ONLY",
+  "scope_note": "This audit records only the fields available to this script at run time. A separately authenticated database re-query can supersede these event-level limitations and should be integrated as a supplemental remediation result.",
+  "restricted_clinical_columns": 94,
+  "database_password_environment_loaded": false,
+  "local_event_level_files_found": [],
+  "event_level_output_itemid_available_in_restricted_data": false,
+  "procedure_or_rrt_fields_available": {
+    "rrt": false,
+    "dialysis": false,
+    "thorac": false,
+    "chest_tube": false,
+    "procedure": false
+  },
+  "exact_interval_total_output_available": true,
+  "first_24h_urine_available": true,
+  "extractor_query_retains_itemid_in_output": false,
+  "database_requery_attempted": false,
+  "database_requery_reason": "No database credential environment variable is loaded; no credential was requested, read, or exposed by this remediation.",
+  "supplemental_database_requery_available": true,
+  "supplemental_database_requery_audit": "qa/interval_output_component_extraction_audit.json"
+}

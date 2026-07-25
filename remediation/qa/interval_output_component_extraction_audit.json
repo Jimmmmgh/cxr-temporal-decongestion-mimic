@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "definition": {
+    "legacy_all_output": "All nonnegative mL-valued outputevents within both CXR timestamps; retained only to reproduce and diagnose the superseded endpoint.",
+    "official_urine": "MIMIC-IV urine-output item set; GU irrigant input is subtracted as in the official derived concept.",
+    "nonurine": "All mL-valued outputevents excluding every official urine item ID, including GU irrigant-in 227488.",
+    "corrected_total_output": "Official urine net plus nonurine output.",
+    "corrected_net_balance": "Recorded interval input minus corrected total output.",
+    "thoracic_drain": "Chest-tube, pleural, and mediastinal output item IDs.",
+    "rrt": "Any mimiciv_derived.rrt row with dialysis_active=1 within the interval."
+  },
+  "source_code": "https://github.com/MIT-LCP/mimic-code/blob/main/mimic-iv/concepts/measurement/urine_output.sql",
+  "extraction_mode": "reuse_existing_restricted_component_snapshot",
+  "pairs": 2719,
+  "subjects": 2406,
+  "output_event_rows": 542231,
+  "rrt_active_pairs": 57,
+  "thoracic_drain_positive_pairs": 378,
+  "chest_tube_placed_pairs": 9,
+  "max_absolute_reproduction_difference_ml": 0.0,
+  "max_absolute_corrected_decomposition_difference_ml": 0.0,
+  "max_absolute_irrigant_correction_identity_difference_ml": 0.0,
+  "irrigant_impact": {
+    "all_candidate_pairs_affected": 14,
+    "all_candidate_irrigant_input_ml": 202390.0,
+    "legacy_filtered_later_pairs_affected": 6,
+    "legacy_filtered_later_irrigant_input_ml": 24560.0,
+    "corrected_filtered_later_pairs_affected": 7,
+    "corrected_filtered_later_irrigant_input_ml": 185360.0,
+    "pairs_reentering_after_corrected_plausibility_filter": 2,
+    "pairs_leaving_after_corrected_plausibility_filter": 0,
+    "legacy_plausible_pairs": 2672,
+    "corrected_plausible_pairs": 2674
+  },
+  "input_sha256": {
+    "data\\restricted\\clinical_pairs_primary.parquet": "2c8202b3bddd811b7f9ce6248c2b616a040d8e3d7fc163ae215a898f0ae6f338",
+    "data\\restricted\\clinical_pairs_primary_with_fluid_balance.parquet": "3fe0dc9ad6eb3db35628759d775b7bc0c05296b5d96f51ff39a1213d90399c3e"
+  },
+  "output_sha256": {
+    "remediation_20260725\\data\\restricted\\interval_output_components.parquet": "083ccba146e073354021f9f787fb6b97da5c7e7fbb5d0b39776d14e179580229",
+    "remediation_20260725\\data\\restricted\\interval_output_item_summary.parquet": "b5635cdd01beb8d376f36855feda5e72dab97bda1495445becbdeca2ed3ece2c"
+  },
+  "elapsed_seconds": 0.158
+}

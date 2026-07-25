@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checks": {
+    "later_n": true,
+    "discovery_n": true,
+    "ambiguous_n": true,
+    "ambiguous_not_in_inferential_results": true,
+    "quartile_counts_sum_to_later": true,
+    "quartile_cutpoints_strictly_increase": true,
+    "multiple_imputation_uses_all_later_rows": true,
+    "combined_exclusion_applied": true,
+    "device_complete_plus_missing_equals_later": true,
+    "strict_stable_is_subset_of_device_complete": true,
+    "strict_stable_has_no_missing_device_labels": true,
+    "strict_stable_uses_exact_observed_equality": true,
+    "adjusted_p_values_bounded": true
+  },
+  "calendar_era_rule": "Later if the entire possible original-year interval is >=2014; discovery if the entire interval is <=2013; crossing pairs count only and receive no inferential estimate.",
+  "score_quartile_cutpoints": {
+    "minimum": -0.9389162659645081,
+    "q25": -0.2657599523663521,
+    "median": -0.017086409032344818,
+    "q75": 0.23172936588525772,
+    "maximum": 0.9757877588272095,
+    "assignment": "Right-closed quartiles; Q1 includes the minimum."
+  },
+  "multiplicity": {
+    "calendar_era_adjusted_family": "Holm and Benjamini-Hochberg across later and discovery adjusted estimates.",
+    "calendar_later_component_family": "Holm and Benjamini-Hochberg across exact official urine, net-urine-only, and non-urine component outcomes.",
+    "same_estimand_sensitivity_no_multiplicity": "Unadjusted, multiple-imputation, and joint procedure-exclusion models are robustness specifications of the same primary estimand; adjusted p equals nominal p within each singleton.",
+    "same_estimand_device_sensitivity_no_multiplicity": "Device-complete, strict observed-and-equal device, and device-missing specifications diagnose the same estimand; nominal p values are retained without a second primary-family multiplicity correction."
+  },
+  "outputs": {
+    "results/calendar_later_primary_remediation.csv": "b669bff65458e86c27e13384d4af6fd7e174cadb121f71bb5d9f28512fd28178",
+    "results/calendar_later_score_quartiles.csv": "3964289b0f6f2e5f6146b87c99ebbc016e98347490553862e672d035c3d64179",
+    "results/calendar_later_spline_test.csv": "24448e41d6cfde32f44eebdaad2fabdec9d962a9312334c851dca042e52b8584",
+    "results/calendar_later_multiple_imputation_estimates.csv": "2255d4b2a31f678a9abaa306781aa2b3739f6f1b88df12a51aa71ed3ace1f4de",
+    "results/calendar_era_inference_counts.csv": "d1868b46f493228b418f5065864d3057adb6f61a396b332ae63f9f897f95689a",
+    "results/calendar_later_device_sensitivity.csv": "c2ec8fb6fb177a812e913a3ceb4875f6324d6a9fbb0b58cceab21ffe89437726"
+  }
+}

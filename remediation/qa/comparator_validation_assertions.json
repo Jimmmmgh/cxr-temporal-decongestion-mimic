@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": {
+    "five_seeds_per_target_mode_metric": true,
+    "all_requested_modes_present": true,
+    "probability_metrics_finite": true,
+    "multiplicity_adjustments_bounded": true
+  }
+}

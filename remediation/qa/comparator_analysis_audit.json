@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "representations": [
+    "paired_original",
+    "current_only",
+    "prior_only",
+    "reversed",
+    "shuffled_prior",
+    "metadata"
+  ],
+  "seeds": [
+    20260721,
+    20260722,
+    20260723,
+    20260724,
+    20260725
+  ],
+  "fixed_head": {
+    "hidden": 128,
+    "dropout": 0.2,
+    "weight_decay": 0.0001,
+    "maximum_epochs": 40,
+    "early_stopping_patience": 7
+  },
+  "temperature_scaling": "Validation-set scalar temperature per seed.",
+  "expert_labels_used_for_training_or_selection": false,
+  "clinical_subjects_excluded_from_weak_training": true,
+  "pretraining_independent_evaluation": false,
+  "pretraining_boundary": "The frozen BioViL-T encoder was pretrained on MIMIC-CXR; this experiment isolates temporal information but is not independent external validation.",
+  "metadata_features": "log interval, interval missingness, same-view indicator, current view, previous view, and view pair only.",
+  "shuffled_prior": "Cross-subject prior within development, validation, or expert partition; fixed before head training.",
+  "bootstrap_replicates": 2000,
+  "environment": {
+    "python": "3.13.0 | packaged by conda-forge | (main, Nov 27 2024, 19:03:49) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.4.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "torch": "2.13.0+cu130"
+  }
+}

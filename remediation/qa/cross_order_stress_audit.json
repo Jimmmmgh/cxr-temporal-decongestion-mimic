@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "seeds": [
+    20260721,
+    20260722,
+    20260723,
+    20260724,
+    20260725
+  ],
+  "bootstrap_replicates": 2000,
+  "head_training": "Forward paired embeddings only; head, temperature, and forward development normalization frozen before stress inputs.",
+  "reversed_evaluations": {
+    "keep_labels": "Tests whether forward predictions survive order reversal.",
+    "invert_labels": "Tests whether predictions correctly reverse improving and worsening semantics; stable remains stable."
+  },
+  "expert_labels_used_for_training_or_selection": false,
+  "clinical_subjects_excluded_from_training": true
+}

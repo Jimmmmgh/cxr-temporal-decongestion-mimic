@@ -1,0 +1,13 @@
+{
+  "status": "BASELINE_LOCKED",
+  "sections": {
+    "manuscript_plos/manuscript_plos.md": {
+      "sha256": "e0a9056e3ed8598c867f0dae59a458600061e57ed4814d976c2113559b9a6d79",
+      "utf8_bytes": 456
+    },
+    "manuscript_plos/submission_fields_READY_FOR_ENTRY.md": {
+      "sha256": "63c60e0d7e979ac36eb89a551bc71075f3c9608c1fc5af38fb644ad08717cb4f",
+      "utf8_bytes": 447
+    }
+  }
+}

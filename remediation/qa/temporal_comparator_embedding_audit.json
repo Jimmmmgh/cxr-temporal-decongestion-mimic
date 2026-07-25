@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "seed": 20260725,
+  "pair_count": 9764,
+  "partition_counts": {
+    "weak_development": 7740,
+    "weak_validation": 1420,
+    "expert": 604
+  },
+  "embedding_dimensions": 512,
+  "representations": [
+    "prior_only",
+    "reversed",
+    "shuffled_prior"
+  ],
+  "shuffled_prior_rule": "Cross-subject permutation within weak development, weak validation, or expert partition; no label used in permutation.",
+  "clinical_subjects_excluded_from_weak_training_rows": true,
+  "expert_labels_used_for_encoder_or_training": false,
+  "frozen_encoder": "microsoft/BiomedVLP-BioViL-T v1.0",
+  "encoder_pretraining_domain": "MIMIC-CXR",
+  "pretraining_independent_evaluation": false,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "elapsed_seconds": 119.681,
+  "output": "remediation_20260725/data/restricted/temporal_comparator_embeddings.npz",
+  "output_sha256": "d8e146a0521bb15d98fec1c390f1d85ec6724e406963270b13eb16acbad6143c",
+  "manifest_sha256": "9d124379e2803d30915c28efabdb35e54a822aa491c94894f70b771431b9d7ec"
+}

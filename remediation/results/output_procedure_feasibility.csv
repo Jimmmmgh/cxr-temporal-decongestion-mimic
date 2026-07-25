@@ -1,0 +1,7 @@
+requested_component,status,evidence,valid_use
+exact_interval_total_output,AVAILABLE,interval_fluid_output_ml and interval_output_ml_kg_h,All output events combined over the CXR-to-CXR interval.
+exact_interval_urine_output,NOT_AVAILABLE_IN_PREEXISTING_SNAPSHOT,Restricted data contain only first-24h derived urine output; interval output rows no longer retain itemid.,Do not substitute the first-24h measure for the exact interval.
+exact_interval_non_urine_output,NOT_AVAILABLE_IN_PREEXISTING_SNAPSHOT,Cannot subtract a 24h urine window from a variable-length exact CXR interval; output item classes are unavailable.,No derived non-urine estimate was created.
+RRT_exclusion,NOT_AVAILABLE_IN_PREEXISTING_SNAPSHOT,No RRT/dialysis event field or local procedureevents file.,Requires event-level database re-query.
+thoracic_drainage_exclusion,NOT_AVAILABLE_IN_PREEXISTING_SNAPSHOT,"No procedure itemid, chest-tube output class, or local procedureevents/d_items file.",Requires event-level database re-query and code-list audit.
+other_procedure_exclusion,NOT_AVAILABLE_IN_PREEXISTING_SNAPSHOT,No procedureevents rows or item-level output labels.,Requires prespecified procedure code lists and database access.

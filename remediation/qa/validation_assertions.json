@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": {
+    "heldout_rows_equal_998": true,
+    "complete_case_smaller_than_primary": true,
+    "multiple_imputation_uses_all_primary_rows": true,
+    "strict_device_subset_has_complete_labels": true,
+    "clinical_adjusted_p_values_bounded": true,
+    "quality_adjusted_p_values_bounded": true,
+    "no_subject_overlap_in_group_holdout": true
+  }
+}

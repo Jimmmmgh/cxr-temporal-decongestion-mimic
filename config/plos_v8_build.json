@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "build_id": "plos_v8_20260725",
+  "journal": "PLOS Digital Health",
+  "project_root": "..",
+  "paths": {
+    "remediation_dir": "remediation_20260725",
+    "remediation_manifest": "remediation_20260725/remediation_manifest.json",
+    "sources_dir": "manuscript_plos",
+    "tables_dir": "tables_plos_v8",
+    "figures_dir": "figures_plos_v4",
+    "figure_source_data_dir": "figure_source_data_plos_v4",
+    "submission_dir": "submission_plos_digital_health_v8",
+    "qa_dir": "qa/plos_v8_20260725",
+    "release_dir": "release"
+  },
+  "remediation": {
+    "manifest_schema": "config/plos_remediation_manifest.schema.json",
+    "required_schema_version": 1,
+    "require_all_file_hashes": true
+  },
+  "figures": {
+    "count": 6,
+    "submission_subdir": "figures",
+    "upload_format": "tif",
+    "max_upload_bytes": 10000000,
+    "archive_vector_companions": true
+  },
+  "docx": {
+    "main_file": "01_PLOS_Digital_Health_manuscript.docx",
+    "generated_files": [
+      "01_PLOS_Digital_Health_manuscript.docx",
+      "02_S1_Appendix.docx",
+      "03_cover_letter.docx",
+      "04_submission_fields_READY_FOR_ENTRY.docx",
+      "05_S2_STROBE_Checklist.docx",
+      "06_S3_CLAIM_2024_Reporting_Map.docx"
+    ],
+    "build_manifest": "plos_docx_build_manifest.json"
+  },
+  "claim": {
+    "mode": "reporting_map",
+    "source_file": "CLAIM_2024_checklist.md",
+    "submission_file": "06_S3_CLAIM_2024_Reporting_Map.docx",
+    "minimum_domains": 20,
+    "required_disclaimer": "does not replace"
+  },
+  "human_participants": {
+    "required": true,
+    "official_template_version": "2026",
+    "official_template_name": "PLOS_Human_Participants_Research_Checklist_2026.pdf",
+    "completed_file": "07_PLOS_Human_Participants_Research_Checklist_2026.pdf",
+    "status_file": "human_participants_checklist_status.json",
+    "required_status": "COMPLETE",
+    "require_author_verification": true
+  },
+  "word_render": {
+    "render_dir": "qa/plos_v8_20260725/word_native_render",
+    "audit_file": "qa/plos_v8_20260725/plos_word_render_audit_v8.json",
+    "visual_review_file": "qa/plos_v8_20260725/plos_word_visual_review_v8.json",
+    "require_visual_pass": true,
+    "png_dpi": 150
+  },
+  "submission_audit": {
+    "audit_file": "qa/plos_v8_20260725/plos_submission_integrity_audit_v8.json",
+    "require_no_tracked_changes": true,
+    "require_no_comments": true,
+    "require_no_external_relationships": true,
+    "require_no_document_protection": true
+  },
+  "upload_manifest": {
+    "file": "upload_manifest.tsv",
+    "include_submission_fields_workbook": false
+  },
+  "release": {
+    "package_name": "plos_digital_health_submission_package_v8_20260725",
+    "include_globs": [
+      "PLOS_RELEASE_README_V8.md",
+      "PROTOCOL_AMENDMENT_20260723.md",
+      "PROTOCOL_ADDENDUM_20260725.md",
+      "STATISTICAL_ANALYSIS_PLAN.md",
+      "research_proposal.md",
+      "environment_versions.txt",
+      "pytest.ini",
+      "config/plos_v8_build.json",
+      "config/plos_remediation_manifest.schema.json",
+      "config/PLOS_V8_BUILD_WORKFLOW.md",
+      "qa/public_github_release_audit.json",
+      "{paths.remediation_manifest}",
+      "{paths.remediation_dir}/results/**/*.csv",
+      "{paths.remediation_dir}/qa/**/*.json",
+      "{paths.sources_dir}/*.md",
+      "{paths.sources_dir}/*.json",
+      "{paths.tables_dir}/*.csv",
+      "{paths.figures_dir}/*.png",
+      "{paths.figures_dir}/*.pdf",
+      "{paths.figure_source_data_dir}/*.csv",
+      "{paths.submission_dir}/*.docx",
+      "{paths.submission_dir}/*.pdf",
+      "{paths.submission_dir}/*.json",
+      "{paths.submission_dir}/*.tsv",
+      "{paths.submission_dir}/figures/*.tif",
+      "{paths.submission_dir}/figures/*.pdf",
+      "{paths.submission_dir}/figures/*.json",
+      "{paths.qa_dir}/*.json",
+      "{paths.qa_dir}/*.png",
+      "scripts/*.py",
+      "scripts/*.js",
+      "scripts/*.ps1",
+      "sql/*.sql",
+      "tests/*.py",
+      "sources/*.md",
+      "sources/*.csv"
+    ],
+    "required_files": [
+      "{paths.remediation_manifest}",
+      "{paths.sources_dir}/plos_source_compliance.json",
+      "qa/public_github_release_audit.json",
+      "{paths.submission_dir}/01_PLOS_Digital_Health_manuscript.docx",
+      "{paths.submission_dir}/02_S1_Appendix.docx",
+      "{paths.submission_dir}/03_cover_letter.docx",
+      "{paths.submission_dir}/04_submission_fields_READY_FOR_ENTRY.docx",
+      "{paths.submission_dir}/05_S2_STROBE_Checklist.docx",
+      "{paths.submission_dir}/06_S3_CLAIM_2024_Reporting_Map.docx",
+      "{paths.submission_dir}/07_PLOS_Human_Participants_Research_Checklist_2026.pdf",
+      "{paths.submission_dir}/human_participants_checklist_status.json",
+      "{paths.submission_dir}/plos_docx_build_manifest.json",
+      "{paths.submission_dir}/upload_manifest.tsv",
+      "{paths.submission_dir}/figures/figure_file_audit.json",
+      "{paths.qa_dir}/plos_submission_integrity_audit_v8.json",
+      "{paths.qa_dir}/plos_word_render_audit_v8.json",
+      "{paths.qa_dir}/plos_word_visual_review_v8.json"
+    ]
+  }
+}

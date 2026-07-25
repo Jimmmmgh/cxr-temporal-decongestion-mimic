@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": {
+    "later_pairs_is_1422": true,
+    "later_subjects_is_1280": true,
+    "pair_keys_unique": true,
+    "all_rows_have_summary": true,
+    "all_missingness_bounded": true,
+    "corrected_endpoint_named_explicitly": true,
+    "publication_columns_exact": true
+  },
+  "cohort": {
+    "calendar_era": "later_from_2014",
+    "pairs": 1422,
+    "subjects": 1280
+  },
+  "privacy": "Aggregate summaries only; no row-level identifiers.",
+  "inputs": {
+    "data/restricted/temporal_era_mapping.parquet": "4e93e417edaf4281ae33961a042ea00d1f2df9edf6e2a1da89a15c4eca7a4c27"
+  },
+  "outputs": {
+    "results/calendar_later_characteristics.csv": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093"
+  }
+}

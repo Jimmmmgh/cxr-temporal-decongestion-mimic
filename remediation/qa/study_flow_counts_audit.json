@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": {
+    "development_candidates_is_37975": true,
+    "reference_total_is_1045": true,
+    "clinical_initial_is_2719": true,
+    "corrected_components_cover_initial_pairs": true,
+    "filtered_pairs_is_2674": true,
+    "calendar_partition_sums_to_filtered": true,
+    "node_keys_unique": true
+  },
+  "privacy": "Aggregate counts only; no row-level identifiers.",
+  "inputs": {
+    "data/restricted/weak_pairs_report_labeled.parquet": "5d5aea0a37de711c03c79a88efc978e6f026b7c97e5153eab81002307b3d7544",
+    "data/restricted/expert_pairs.parquet": "b4e1a0afdff1562934b7f63e8786d48b3a4755915755b2dbe20deb0036a70ebd",
+    "data/restricted/clinical_pairs_all.parquet": "5408680c033b42e6dc093f57955bf3ba8760affe64b13a745035be0497b02b1d",
+    "remediation_20260725/data/restricted/interval_output_components.parquet": "083ccba146e073354021f9f787fb6b97da5c7e7fbb5d0b39776d14e179580229",
+    "remediation_20260725/results/calendar_era_inference_counts.csv": "d1868b46f493228b418f5065864d3057adb6f61a396b332ae63f9f897f95689a"
+  },
+  "outputs": {
+    "remediation_20260725/results/study_flow_counts.csv": "7b8c164004074cb5f1a07a7a8f148d990c098bbc223eafb194b5b19d7cfed97d"
+  }
+}

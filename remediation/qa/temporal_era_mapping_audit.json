@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "method": "Original-year interval = anchor_year_group bounds + (shifted event year - anchor_year); pairs straddling the 2013/2014 boundary are ambiguous.",
+  "source_rows": 5676,
+  "source_subjects": 2406,
+  "anchor_year_missing": 0,
+  "anchor_group_mismatches": 0,
+  "era_counts": [
+    {
+      "calendar_era": "ambiguous_2013_2014_boundary",
+      "pairs": 1076,
+      "subjects": 499,
+      "minimum_possible_year": 2011,
+      "maximum_possible_year": 2015
+    },
+    {
+      "calendar_era": "discovery_through_2013",
+      "pairs": 1529,
+      "subjects": 666,
+      "minimum_possible_year": 2009,
+      "maximum_possible_year": 2013
+    },
+    {
+      "calendar_era": "later_from_2014",
+      "pairs": 3071,
+      "subjects": 1297,
+      "minimum_possible_year": 2014,
+      "maximum_possible_year": 2019
+    }
+  ],
+  "input_sha256": {
+    "data\\restricted\\clinical_pairs_scored_biovilt_report_clinicalholdout.parquet": "57486c3485bde06a1e12c376f6a9f2299d561a802e6004c4514d61fe1ca3c627"
+  },
+  "output_sha256": {
+    "remediation_20260725\\data\\restricted\\temporal_era_mapping.parquet": "4e93e417edaf4281ae33961a042ea00d1f2df9edf6e2a1da89a15c4eca7a4c27",
+    "remediation_20260725\\results\\temporal_era_counts.csv": "977815cf223d871027b4fb990d92b8d5cfd80fd22d989a8b0f8a62f36e495ba0"
+  }
+}

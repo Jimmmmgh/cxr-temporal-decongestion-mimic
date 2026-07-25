@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": {
+    "all_filtered_pairs_have_component_rows": true,
+    "all_filtered_pairs_have_calendar_mapping": true,
+    "legacy_all_output_reproduced_exactly": true,
+    "corrected_output_equals_net_urine_plus_nonurine": true,
+    "irrigant_correction_matches_expected_two_times_input": true,
+    "calendar_eras_mutually_exclusive_and_exhaustive": true,
+    "adjusted_p_values_bounded": true
+  },
+  "definitions": {
+    "calendar_later_unambiguous": "The lower bound of the pair's possible original-year interval is at least 2014.",
+    "calendar_discovery_unambiguous": "The upper bound of the pair's possible original-year interval is at most 2013.",
+    "calendar_ambiguous_boundary": "The possible original-year interval crosses the 2013/2014 boundary and is not forced into either era.",
+    "event_exclusion": "RRT active, positive thoracic-drain output, or chest-tube placement at any time between both CXR timestamps."
+  },
+  "max_absolute_legacy_all_output_reproduction_difference_ml": 0.0,
+  "max_absolute_corrected_output_decomposition_difference_ml": 0.0,
+  "max_absolute_irrigant_correction_difference_ml": 0.0,
+  "inputs": {
+    "data/restricted/interval_output_components.parquet": "083ccba146e073354021f9f787fb6b97da5c7e7fbb5d0b39776d14e179580229",
+    "data/restricted/temporal_era_mapping.parquet": "4e93e417edaf4281ae33961a042ea00d1f2df9edf6e2a1da89a15c4eca7a4c27"
+  },
+  "outputs": {
+    "results/event_component_calendar_sensitivity.csv": "ee15f7fdfad07632ea6daedf9155d254db3dc3e0387b89d404314b77cac940a8",
+    "results/event_component_calendar_counts.csv": "ef50e623127abc2fdb28795e5079a4e1c4735cbb58ec07764e07daf9231a4423"
+  }
+}

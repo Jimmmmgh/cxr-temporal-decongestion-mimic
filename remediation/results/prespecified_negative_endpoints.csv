@@ -1,0 +1,7 @@
+endpoint,model,n,subjects,effect_type,effect,ci_low,ci_high,p_nominal,p_fdr_q,source_file,source_row
+urine_efficiency_ml_kg_mg,ols_log1p,2663,2368,ratio_per_0.5_score,1.0090253021760172,0.9968503512257577,1.0213489509026867,0.146880910118512,0.23500945618961921,results/clinical_associations_biovilt_report.csv,3
+urine_output_24h_ml_kg,ols_log1p,2663,2368,ratio_per_0.5_score,1.0554269255954156,1.024877042838812,1.0868874496264662,0.0003186671793351641,0.0014334412681811326,results/clinical_associations_biovilt_report.csv,4
+creatinine_change,ols_identity,2104,1901,absolute_difference_per_0.5_score,-0.025027569699728823,-0.05019227903978194,0.000137139640324295,0.051261660781461424,0.10252332156292283,results/clinical_associations_biovilt_report.csv,5
+respiratory_deescalation,logistic,2663,2368,odds_ratio_per_0.5_score,0.9642086321982011,0.836251485264395,1.1117448552113316,0.6158550641073307,0.7016145587019754,results/clinical_associations_biovilt_report.csv,6
+hospital_expire_flag,logistic,2663,2368,odds_ratio_per_0.5_score,0.757868430015278,0.6645352045011242,0.8643102025648225,0.000035540838688106,0.00046328951073832563,results/clinical_associations_biovilt_report.csv,7
+readmission_30d,logistic,2663,2368,odds_ratio_per_0.5_score,1.0293785569257503,0.9202234287917019,1.1514814558132618,0.6126580916633293,0.7016145587019754,results/clinical_associations_biovilt_report.csv,8

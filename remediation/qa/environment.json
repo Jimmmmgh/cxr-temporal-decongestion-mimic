@@ -1,0 +1,12 @@
+{
+  "python": "3.13.0 | packaged by conda-forge | (main, Nov 27 2024, 19:03:49) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.3",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.8.0",
+  "statsmodels": "0.14.6",
+  "seed": 20260725,
+  "bootstrap_replicates": 2000,
+  "multiple_imputations": 20
+}

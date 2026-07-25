@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checks": {
+    "five_seeds_per_condition_metric": true,
+    "all_metrics_finite": true,
+    "adjusted_p_values_bounded": true
+  }
+}
