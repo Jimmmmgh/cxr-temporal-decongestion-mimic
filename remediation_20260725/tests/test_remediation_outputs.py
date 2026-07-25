@@ -40,6 +40,7 @@ def test_required_outputs_exist() -> None:
         RESULTS / "calendar_later_spline_test.csv",
         RESULTS / "calendar_later_multiple_imputation_estimates.csv",
         RESULTS / "calendar_era_inference_counts.csv",
+        RESULTS / "calendar_era_patient_overlap_counts.csv",
         RESULTS / "calendar_later_device_sensitivity.csv",
         RESULTS / "calendar_later_characteristics.csv",
         RESULTS / "study_flow_counts.csv",
@@ -290,6 +291,34 @@ def test_calendar_later_primary_quartiles_spline_and_missingness() -> None:
     assert spline["overall_score_p_value"] < 0.001
     audit = read_json("calendar_later_remediation_audit.json")
     assert audit["status"] == "PASS"
+
+
+def test_calendar_era_patient_overlap_is_explicit_and_exact() -> None:
+    frame = pd.read_csv(
+        RESULTS / "calendar_era_patient_overlap_counts.csv"
+    ).set_index(["stratum_a", "stratum_b"])
+    observed = frame["overlapping_patients"].astype(int).to_dict()
+    assert observed == {
+        ("earlier", "later"): 5,
+        ("earlier", "ambiguous"): 21,
+        ("later", "ambiguous"): 24,
+    }
+    assert frame.loc[
+        ("earlier", "later"), "interpretation"
+    ].startswith("Pair assignments are mutually exclusive")
+
+
+def test_frozen_manifest_carries_patient_overlap_boundary() -> None:
+    manifest = json.loads(
+        (ROOT / "remediation_manifest.json").read_text(encoding="utf-8")
+    )
+    overlap = manifest["summary"]["calendar_later_primary_remediation"][
+        "patient_overlap_counts"
+    ]
+    assert overlap["earlier_later"] == 5
+    assert overlap["earlier_ambiguous"] == 21
+    assert overlap["later_ambiguous"] == 24
+    assert "not patient-independent" in overlap["interpretation"]
 
 
 def test_calendar_later_device_sensitivity_uses_strict_observed_labels() -> None:

@@ -17,6 +17,14 @@ or later. Pairs whose interval crossed the 2013/2014 boundary were counted but
 excluded from era-specific inference. The earlier document's exact
 “2008-2013” and “2014-2016” labels are superseded.
 
+The calendar assignments were mutually exclusive at the eligible-pair level,
+not necessarily at the patient level. Five patients contributed eligible pairs
+to both the earlier and later strata, 21 to both the earlier and
+boundary-crossing strata, and 24 to both the later and boundary-crossing
+strata. The earlier adjusted estimate is therefore an era-stratified
+comparison, not an independent-patient replication. Standard errors within
+each inferential stratum were clustered by patient.
+
 ## Evaluation exposure
 
 The reference-standard benchmark was excluded from study-specific head fitting

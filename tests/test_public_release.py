@@ -90,17 +90,19 @@ def test_required_public_assets_exist():
         ROOT / "scripts" / "train_biovilt_models.py",
         ROOT / "scripts" / "run_interval_fluid_validation.py",
         ROOT / "scripts" / "build_plos_v8_tables_figures.py",
-        ROOT / "remediation" / "results" / "prespecified_clinical_outcomes.csv",
-        ROOT / "remediation" / "results" / "calendar_later_missingness.csv",
-        ROOT / "tables" / "table1_expert_performance.csv",
-        ROOT / "tables" / "table3_clinical_validation.csv",
-        ROOT / "tables" / "tables_manifest.csv",
-        ROOT / "figure_source_data" / "Fig1A_analytical_roles.csv",
-        ROOT / "figure_source_data" / "Fig5A_B_calendar_later_remediation.csv",
-        ROOT / "figure_source_data" / "Fig6C_oos_incremental_r2.csv",
-        ROOT / "figure_source_data" / "source_data_manifest.csv",
-        ROOT / "figures" / "Fig1.png",
-        ROOT / "figures" / "Fig6.pdf",
+        ROOT / "remediation_20260725" / "results" / "prespecified_clinical_outcomes.csv",
+        ROOT / "remediation_20260725" / "results" / "calendar_later_missingness.csv",
+        ROOT / "remediation_20260725" / "results" / "calendar_era_patient_overlap_counts.csv",
+        ROOT / "tables_plos_v8" / "table1_expert_performance.csv",
+        ROOT / "tables_plos_v8" / "table3_clinical_validation.csv",
+        ROOT / "tables_plos_v8" / "tables_manifest.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig1A_analytical_roles.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig1B_patient_overlap.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig5A_B_calendar_later_remediation.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig6C_oos_incremental_r2.csv",
+        ROOT / "figure_source_data_plos_v4" / "source_data_manifest.csv",
+        ROOT / "figures_plos_v4" / "Fig1.png",
+        ROOT / "figures_plos_v4" / "Fig6.pdf",
         ROOT / "docs" / "PROTOCOL_ADDENDUM_20260725.md",
         ROOT / "docs" / "plos_v8_aggregate_source_map.md",
         ROOT / "qa" / "public_release_privacy_audit.json",
@@ -110,8 +112,15 @@ def test_required_public_assets_exist():
 
 def test_superseded_confusion_and_calibration_assets_are_absent():
     superseded = {
-        ROOT / "figure_source_data" / "Fig4A_confusion_counts.csv",
-        ROOT / "figure_source_data" / "Fig4B_calibration_bins.csv",
-        ROOT / "figure_source_data" / "Fig4C_calibration_metrics.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig4A_confusion_counts.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig4B_calibration_bins.csv",
+        ROOT / "figure_source_data_plos_v4" / "Fig4C_calibration_metrics.csv",
     }
     assert not any(path.exists() for path in superseded)
+
+
+def test_superseded_current_output_directories_are_absent():
+    assert not (ROOT / "remediation").exists()
+    assert not (ROOT / "tables").exists()
+    assert not (ROOT / "figure_source_data").exists()
+    assert not (ROOT / "figures").exists()

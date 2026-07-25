@@ -8,7 +8,7 @@ Code, aggregate results, figure-source data, and reproducibility audits for:
 
 This branch contains the corrected PLOS Digital Health v8 analysis. The study used consecutive frontal chest radiographs from MIMIC-CXR-JPG and linked MIMIC-IV records to evaluate a report-supervised paired-image score for improving, stable, or worsening pulmonary edema and pleural effusion.
 
-The current clinical cohort contains 2,674 radiograph pairs. Because MIMIC dates are deidentified, calendar strata are based on possible-year intervals derived from anchor information, not reconstructed exact calendar years. The primary exploratory clinical analysis uses 1,422 pairs that are unambiguously in the later possible-year period. The output extraction corrects genitourinary irrigant accounting. These definitions supersede older aggregate outputs in the repository history.
+The current clinical cohort contains 2,674 radiograph pairs. Because MIMIC dates are deidentified, calendar strata are based on possible-year intervals derived from anchor information, not reconstructed exact calendar years. The primary exploratory clinical analysis uses 1,422 pairs that are unambiguously in the later possible-year period. Pair assignments were mutually exclusive, but five patients contributed eligible pairs to both the earlier and later strata; the two adjusted estimates are therefore an era-stratified comparison, not an independent-patient replication. The output extraction corrects genitourinary irrigant accounting. These definitions supersede older aggregate outputs in the repository history.
 
 The study evaluates:
 
@@ -29,10 +29,10 @@ This was not a one-shot training experiment. Developmental held-out data were us
 
 ## Repository map
 
-- `remediation/`: current v8 aggregate analysis scripts, aggregate results, audit records, and tests.
-- `tables/`: current v8 main tables and supporting aggregate source tables.
-- `figure_source_data/`: current v8 aggregate values underlying Figures 1–6.
-- `figures/`: current v8 publication figures in PNG, TIFF, and PDF formats.
+- `remediation_20260725/`: current v8 aggregate analysis scripts, aggregate results, audit records, and tests.
+- `tables_plos_v8/`: current v8 main tables and supporting aggregate source tables.
+- `figure_source_data_plos_v4/`: current v8 aggregate values underlying Figures 1–6.
+- `figures_plos_v4/`: current v8 publication figures in PNG, TIFF, and PDF formats.
 - `scripts/`: cohort construction, model analysis, PLOS build, and audit entry points.
 - `sql/`: source queries for linked clinical variables.
 - `qa/`: public-release privacy and reproducibility audits.
@@ -40,6 +40,13 @@ This was not a one-shot training experiment. Developmental held-out data were us
 - `tests/`: public integrity, privacy, and build-contract tests.
 
 The mapping from each manuscript table and figure to its aggregate source file is documented in `docs/plos_v8_aggregate_source_map.md`.
+
+Within `tables_plos_v8/tables_manifest.csv` and
+`figure_source_data_plos_v4/source_data_manifest.csv`, each `frozen_inputs`
+entry beginning with `results/` is relative to `remediation_20260725/`.
+The repository-root `results/` directory contains legacy aggregate artifacts
+retained for historical traceability and is not the source of the current v8
+tables or figures.
 
 ## Controlled data access
 
@@ -59,7 +66,7 @@ For aggregate verification:
 
 ```bash
 python -m pytest -q
-python -m pytest remediation/tests/test_remediation_outputs.py -q
+python -m pytest remediation_20260725/tests/test_remediation_outputs.py -q
 ```
 
 To rebuild the current aggregate tables and figures after the frozen remediation manifest is available:
@@ -68,7 +75,7 @@ To rebuild the current aggregate tables and figures after the frozen remediation
 python scripts/build_plos_v8_tables_figures.py --config config/plos_v8_build.json
 ```
 
-Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts.
+Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation_20260725/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts.
 
 ## Licensing
 

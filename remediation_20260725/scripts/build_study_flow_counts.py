@@ -130,8 +130,8 @@ def main() -> None:
         (
             "calendar_discovery",
             "discovery_through_2013",
-            "Unambiguous discovery period",
-            "Latest possible original year <=2013; adjusted replication.",
+            "Unambiguous earlier period",
+            "Latest possible original year <=2013; adjusted era-stratified comparison.",
         ),
         (
             "calendar_ambiguous",

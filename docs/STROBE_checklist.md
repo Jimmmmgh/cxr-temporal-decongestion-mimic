@@ -1,42 +1,53 @@
 # S2 Checklist. STROBE checklist for cohort studies
 
-Study: Report-supervised temporal learning for radiographic decongestion: expert benchmarking and fluid-balance validation in MIMIC
+Study: Report-supervised deep learning of paired chest radiographs for radiographic decongestion: reference-standard testing and fluid-balance association in MIMIC
 
-| Item | Recommendation | Reported location | Status |
+Status: FINAL WORD PAGE/LINE MAPPING COMPLETE - AUTHOR VERIFICATION STILL REQUIRED
+
+This map follows the official STROBE cohort checklist. Locations refer to the final line-numbered Word build rendered on 25 July 2026. `REPORTED` means that the substantive information is present in the current manuscript materials; it does not mean that the checklist has been author-verified or is ready for upload.
+
+| Item | Official cohort recommendation | FINAL WORD BUILD location | Current status and required action |
 |---|---|---|---|
-| 1a | Indicate the study design with a commonly used term in the title or abstract. | Abstract; Materials and methods: Study design, data sources, and reporting guidance | Reported |
-| 1b | Provide an informative and balanced summary of what was done and found. | Abstract | Reported |
-| 2 | Explain the scientific background and rationale. | Introduction, paragraphs 1-2 | Reported |
-| 3 | State specific objectives and prespecified hypotheses. | Introduction, final paragraph; Statistical Analysis Plan | Reported |
-| 4 | Present key elements of study design early. | Materials and methods: Study design, data sources, and reporting guidance | Reported |
-| 5 | Describe setting, locations, and relevant dates. | Materials and methods: Study design; Loop-diuretic clinical cohort and fluid balance | Reported |
-| 6a | Give eligibility criteria and methods of participant selection. | Materials and methods: Radiograph pairs and expert reference standard; Loop-diuretic clinical cohort and fluid balance; S1 Appendix | Reported |
-| 6b | For matched studies, give matching criteria and numbers. | Not applicable; no matched cohort design was used | Not applicable |
-| 7 | Define outcomes, exposures, predictors, confounders, and effect modifiers. | Materials and methods: Image representation; Loop-diuretic clinical cohort; Statistical analysis; S1 Appendix | Reported |
-| 8 | Describe data sources and measurement methods. | Materials and methods: Data sources; Report-derived supervision; Image representation; Fluid balance | Reported |
-| 9 | Describe efforts to address potential sources of bias. | Subject-disjoint downstream partitions; held-out expert labels; current-image comparator; era separation; same-view and device sensitivities; Discussion limitations | Reported |
-| 10 | Explain how the study size was determined. | All eligible records meeting frozen criteria were included; sample sizes and exclusions are shown in Fig 1 and Materials and methods | Reported |
-| 11 | Explain how quantitative variables were handled. | Materials and methods: Loop-diuretic clinical cohort and fluid balance; Statistical analysis | Reported |
-| 12a | Describe all statistical methods, including control for confounding. | Materials and methods: Statistical analysis; S1 Appendix: Regression specifications | Reported |
-| 12b | Describe methods used to examine subgroups and interactions. | Materials and methods: Statistical analysis; Results: Fluid-balance construct validity; Table 3; S1 Appendix | Reported |
-| 12c | Explain how missing data were addressed. | Materials and methods: Statistical analysis | Reported |
-| 12d | Explain how loss to follow-up was addressed. | Not applicable to retrospective in-hospital records; outcome availability and exclusions are shown in Fig 1 | Not applicable |
-| 12e | Describe sensitivity analyses. | Materials and methods: Statistical analysis; Results; Table 3; S1 Appendix Tables S5-S8 | Reported |
-| 13a | Report numbers at each study stage. | Fig 1; Results: Clinical cohort | Reported |
-| 13b | Give reasons for non-participation or exclusion at each stage. | Fig 1; Materials and methods; Results: Clinical cohort | Reported |
-| 13c | Consider use of a flow diagram. | Fig 1 | Reported |
-| 14a | Give participant characteristics and relevant exposures and confounders. | Table 2; S1 Appendix Table S7 | Reported |
-| 14b | Indicate numbers with missing data for each variable of interest. | S1 Appendix Table S9 | Reported |
-| 14c | Summarize follow-up time. | Not a longitudinal follow-up study; radiograph interval is reported in Table 2 and Results | Not applicable |
-| 15 | Report outcome events or summary measures over time. | Results: Clinical cohort and Fluid-balance construct validity; Tables 2-3; S1 Appendix Tables S4-S8 | Reported |
-| 16a | Give unadjusted and adjusted estimates with precision and identify adjusted confounders. | Table 3; Fig 5; S1 Appendix Tables S4-S8; Materials and methods lists covariates | Reported |
-| 16b | Report category boundaries when continuous variables are categorized. | Results and Fig 6 describe score quartiles; continuous effects are reported per 0.5-unit score increase | Reported |
-| 16c | Translate relative risk estimates into absolute risk when relevant. | Not applicable to the primary continuous fluid-balance outcome; odds ratios are reported for exploratory binary outcomes | Not applicable |
-| 17 | Report other analyses, including subgroups and sensitivity analyses. | Results: Fluid-balance construct validity; Table 3; S1 Appendix Tables S4-S8 | Reported |
-| 18 | Summarize key results with reference to objectives. | Discussion, paragraph 1 | Reported |
-| 19 | Discuss limitations, direction and magnitude of potential bias. | Discussion, paragraphs 4-5 | Reported |
-| 20 | Give a cautious overall interpretation considering objectives, limitations, multiplicity, and other evidence. | Discussion; Conclusion | Reported |
-| 21 | Discuss generalizability. | Discussion: limitations and conclusion | Reported |
-| 22 | State funding source and role of funders. | Online submission Financial Disclosure: The author(s) received no specific funding for this work | Reported in submission system |
+| 1a | Indicate the study design with a commonly used term in the title or abstract. | FINAL WORD BUILD: Abstract, pp. 2-3, lines 22-49 | REPORTED - The abstract identifies the study as retrospective. Keep this explicit. |
+| 1b | Provide an informative and balanced abstract summary of what was done and found. | FINAL WORD BUILD: Abstract, pp. 2-3, lines 22-49 | REPORTED - Preserve principal estimates, uncertainty, exploratory status, and limitations. |
+| 2 | Explain the scientific background and rationale. | FINAL WORD BUILD: Introduction, pp. 4-5, lines 67-97 | REPORTED. |
+| 3 | State specific objectives, including any prespecified hypotheses. | FINAL WORD BUILD: Introduction, pp. 4-5, lines 89-97; Statistical analysis, pp. 12-13, lines 246-277 | REPORTED - The original prespecified clinical endpoints are distinguished from the subsequently added exploratory post hoc exact-interval net-fluid-balance analysis. Preserve this distinction. |
+| 4 | Present key elements of study design early in the paper. | FINAL WORD BUILD: Materials and methods - Study design, pp. 5-6, lines 98-127 | REPORTED. |
+| 5 | Describe setting, locations, and relevant dates, including recruitment, exposure, follow-up, and data-collection periods. | FINAL WORD BUILD: Data sources, pp. 5-6, lines 99-127; clinical cohort, pp. 10-12, lines 217-245 | REPORTED; AUTHOR CONFIRMATION REQUIRED - The single-center source, exact resource versions, between-radiograph observation window, deidentified date-shifting, possible-year era rule, and proposed 22-25 July 2026 study-access interval are described. The access interval remains subject to corresponding-author confirmation. |
+| 6a | Give eligibility criteria and sources and methods of participant selection; describe follow-up. | FINAL WORD BUILD: Fig 1, p. 7, lines 128-141; radiograph pairs, pp. 7-8, lines 142-164; clinical cohort, pp. 10-12, lines 217-245 | REPORTED - Retain electronic eligibility rules, timing windows, first-eligible-pair rule, and all exclusions. |
+| 6b | For matched studies, give matching criteria and numbers of exposed and unexposed participants. | Not applicable; explanation is provided in this checklist | NOT APPLICABLE - This was not a matched cohort study. |
+| 7 | Define outcomes, exposures, predictors, potential confounders, and effect modifiers; give diagnostic criteria if applicable. | FINAL WORD BUILD: Image representation and clinical cohort, pp. 9-12, lines 179-245; Statistical analysis, pp. 12-13, lines 246-277 | REPORTED - Do not label descriptive strata as effect modifiers because formal interaction tests were not performed. |
+| 8 | For each variable, give data sources and measurement methods; describe comparability between groups if relevant. | FINAL WORD BUILD: Materials and methods, pp. 5-13, lines 99-277 | REPORTED - Exact versions and DOIs are given for all four controlled resources, and image, report, clinical-record, and reference-standard provenance are distinguished. |
+| 9 | Describe efforts to address potential sources of bias. | FINAL WORD BUILD: Materials and methods, pp. 5-13, lines 99-277; Discussion, pp. 22-25, lines 424-487 | REPORTED - Retain subject-disjoint downstream partitions, held-out reference-standard labels, comparator, era separation, sensitivity analyses, pretraining-overlap boundary, and missing-data limitations. |
+| 10 | Explain how the study size was arrived at. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277 | REPORTED - The manuscript states that no formal sample-size calculation was performed and that all eligible observations meeting the frozen criteria were included. |
+| 11 | Explain how quantitative variables were handled and, if applicable, why groupings were chosen. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277; exploratory results, pp. 18-22, lines 358-423; S1 Appendix Table S9, pp. 8-9, lines 169-172 | REPORTED - Transformations, continuous effect scales, exact descriptive score-quartile boundaries, and the spline specification are reported. |
+| 12a | Describe all statistical methods, including those used to control for confounding. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277; S1 Appendix, pp. 3-4, lines 97-124 | REPORTED - Retain model families, covariates, clustering unit, confidence-interval methods, and software versions. |
+| 12b | Describe methods used to examine subgroups and interactions. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277; S1 Appendix, pp. 3-4, lines 97-124 | REPORTED - The materials state that no formal interaction tests were prespecified or performed and that stratified estimates were descriptive sensitivity analyses. |
+| 12c | Explain how missing data were addressed. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277; S1 Appendix Table S12, p. 10, lines 186-190 | REPORTED - Retain imputation, missingness-indicator, unknown-category, and variable-specific missingness information. |
+| 12d | If applicable, explain how loss to follow-up was addressed. | Not applicable; retrospective interval and exclusions are shown in Fig 1, p. 7, lines 128-141 | NOT APPLICABLE - The analysis used completed retrospective in-hospital records over a defined between-radiograph interval; outcome availability and exclusions are shown in Fig 1. |
+| 12e | Describe sensitivity analyses. | FINAL WORD BUILD: Statistical analysis, pp. 12-13, lines 246-277; Table 3 and exploratory results, pp. 19-22, lines 361-423; S1 Appendix Tables S7-S10, pp. 7-9, lines 154-181 | REPORTED - Retain the era-stratified adjusted comparison with disclosed patient overlap, complete-case and multiple-imputation analyses, procedure exclusion, device-label missingness and stability analyses, endpoint-component diagnostics, spline assessment, and subject-held-out incremental prediction. |
+| 13a | Report numbers of individuals at each study stage. | FINAL WORD BUILD: Fig 1, p. 7, lines 128-141; Results, pp. 13-18, lines 284-360 | REPORTED - The locked flow contains 37,975 development/tuning candidates, 1,045 reference-standard pairs, 2,719 initial clinical pairs, 2,674 filtered clinical pairs, and the 710/542/1,422 calendar partition. |
+| 13b | Give reasons for non-participation or exclusion at each stage. | FINAL WORD BUILD: Fig 1, p. 7, lines 128-141; eligibility and cohort methods, pp. 7-12, lines 142-245 | REPORTED - Eligibility, exact-component availability, plausibility filters, and boundary-crossing exclusion from inference are explicit. |
+| 13c | Consider use of a flow diagram. | FINAL WORD BUILD: Fig 1, p. 7, lines 128-141 | REPORTED - Fig 1 is the flow diagram; final rendering was independently checked for clipping. |
+| 14a | Give participant characteristics and information on exposures and potential confounders. | FINAL WORD BUILD: Table 2, pp. 17-18, lines 354-357; S1 Appendix Table S6, p. 7, lines 143-153 | REPORTED for the clinical cohort - Pair-level later-period characteristics, denominators, and missingness are shown. |
+| 14b | Indicate numbers with missing data for each variable of interest. | FINAL WORD BUILD: Table 2, pp. 17-18, lines 354-357; S1 Appendix Table S12, p. 10, lines 186-190 | REPORTED - Variable-specific missing and uncertain structured-label counts are shown. |
+| 14c | Summarize follow-up time, for example average and total amount. | FINAL WORD BUILD: Clinical-cohort results and Table 2, pp. 16-18, lines 340-357 | REPORTED - The between-radiograph interval is the relevant observation period and its distribution is reported. Preserve the interval unit and summary statistics in the final build. |
+| 15 | Report numbers of outcome events or summary measures over time. | FINAL WORD BUILD: Clinical and exploratory results, pp. 16-22, lines 340-423; Tables 2-3, pp. 17-20, lines 354-370; S1 Appendix Tables S6-S12, pp. 7-10, lines 143-190 | REPORTED - Retain continuous net-balance summaries and event counts or denominators for binary exploratory outcomes. |
+| 16a | Give unadjusted and, if applicable, adjusted estimates with precision; identify adjusted confounders and why they were included. | FINAL WORD BUILD: Exploratory results and Table 3, pp. 18-20, lines 358-394; S1 Appendix Table S7, p. 7, lines 154-157 | REPORTED - Unadjusted and adjusted later-period estimates, 95% confidence intervals, and the fixed confounder set are reported. |
+| 16b | Report category boundaries when continuous variables were categorized. | FINAL WORD BUILD: Exploratory results and Fig 6, pp. 20-22, lines 395-423; S1 Appendix Table S9, pp. 8-9, lines 169-172 | REPORTED - Exact descriptive score-quartile cut points are reported. |
+| 16c | If relevant, consider translating relative-risk estimates into absolute risk for a meaningful period. | Not applicable; explanation is provided in this checklist | NOT APPLICABLE - The primary endpoint is a continuous net-balance measure, not a relative-risk estimate; mortality is descriptive and was not modeled as a primary outcome. |
+| 17 | Report other analyses, including subgroup, interaction, and sensitivity analyses. | FINAL WORD BUILD: Exploratory results and Table 3, pp. 18-22, lines 358-423; S1 Appendix Tables S7-S10, pp. 7-9, lines 154-181 | REPORTED - Label subgroup estimates descriptive and do not imply formal effect modification. |
+| 18 | Summarize key results with reference to study objectives. | FINAL WORD BUILD: Discussion, pp. 22-23, lines 424-455 | REPORTED - Keep exploratory and confirmatory components separate. |
+| 19 | Discuss limitations, including direction and magnitude of potential bias or imprecision. | FINAL WORD BUILD: Discussion, pp. 23-25, lines 433-487 | REPORTED - Retain source-label limitations, pretraining overlap, single-center setting, exploratory endpoint timing, missing data, device attenuation, and lack of external testing. |
+| 20 | Give a cautious interpretation considering objectives, limitations, multiplicity, similar studies, and other evidence. | FINAL WORD BUILD: Discussion, pp. 22-25, lines 424-487 | REPORTED - The discussion separates exploratory from confirmatory evidence, acknowledges multiplicity and limitations, cites recent longitudinal chest-radiograph work, and avoids causal, treatment-response, and deployment claims. |
+| 21 | Discuss generalisability. | FINAL WORD BUILD: Discussion, pp. 24-25, lines 456-487 | REPORTED - State that testing is internal to MIMIC/BIDMC and not institutionally external or pretraining-independent. |
+| 22 | Give funding source and role of funders for this study and, if applicable, the original study. | Online Financial Disclosure field in the submission-fields draft, p. 3; no manuscript line location | AUTHOR CONFIRMATION REQUIRED - Draft wording states that the authors received no specific funding. All authors must confirm before this item can be marked complete. |
 
-This checklist maps the finalized manuscript sections. Page and continuous line numbers are available in the line-numbered Word manuscript and may be added to the checklist if requested by the editorial office.
+## Finalization gates
+
+1. Obtain corresponding-author confirmation of the proposed study-access interval in item 5.
+2. Obtain all-author confirmation of item 22.
+3. Verify that page and line references remain unchanged after any author-requested wording edits.
+4. Reconfirm the final Fig 1 rendering and all table denominators after any later rebuild.
+
+Official cohort checklist: https://www.strobe-statement.org/download/strobe-checklist-cohort-studies-pdf

@@ -619,7 +619,9 @@ def build_tables(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
     ]
     analysis_labels = {
         "calendar_later_adjusted_primary": "Later calendar era, adjusted",
-        "calendar_discovery_adjusted_replication": "Discovery calendar era, adjusted",
+        "calendar_discovery_adjusted_replication": (
+            "Earlier possible-year stratum, adjusted"
+        ),
         "calendar_later_unadjusted_primary": "Later calendar era, unadjusted",
         "calendar_later_complete_case": "Later calendar era, complete case",
         "calendar_later_multiple_imputation": "Later calendar era, multiple imputation",
@@ -651,6 +653,8 @@ def build_tables(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         if pd.isna(p_value):
             p_value = row["p_value"]
         analysis_role = str(row["analysis_tier"]).replace("_", " ")
+        if name == "calendar_discovery_adjusted_replication":
+            analysis_role = "Era-stratified adjusted comparison"
         if name == "calendar_later_nonurine_output_component":
             analysis_role = "Component diagnostic"
         table3_rows.append(
@@ -672,7 +676,7 @@ def build_tables(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         pd.DataFrame(table3_rows),
         "table3_clinical_validation.csv",
         ["results/calendar_later_primary_remediation.csv"],
-        "Calendar-era primary, replication, missing-data, procedure-exclusion, and component analyses.",
+        "Calendar-era primary, adjusted comparison, missing-data, procedure-exclusion, and component analyses.",
     )
 
     quality = data["quality"].copy()
@@ -855,6 +859,15 @@ def build_tables(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
 def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
     flow = data["flow"].copy()
     era = data["era"].copy()
+    era_overlap = data["era_overlap"].copy()
+    overlap_indexed = era_overlap.set_index(["stratum_a", "stratum_b"])
+    earlier_later_overlap = int(
+        overlap_indexed.loc[("earlier", "later"), "overlapping_patients"]
+    )
+    if earlier_later_overlap != 5:
+        raise RuntimeError(
+            "Frozen earlier/later patient-overlap count must equal 5."
+        )
     ensure_columns(
         flow,
         ["section", "node_key", "label", "pairs", "patients", "detail"],
@@ -952,7 +965,7 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
     )
     rule_source["inferential_use"] = rule_source["node_key"].map(
         {
-            "calendar_discovery": "adjusted replication",
+            "calendar_discovery": "adjusted era-stratified comparison",
             "calendar_ambiguous": "count only; excluded from era inference",
             "calendar_later": "primary remediation and sensitivity analyses",
         }
@@ -976,8 +989,16 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         [
             "results/study_flow_counts.csv",
             "results/calendar_era_inference_counts.csv",
+            "results/calendar_era_patient_overlap_counts.csv",
         ],
-        "Clinical-cohort filtering and mutually exclusive calendar-era groups.",
+        "Clinical-cohort filtering and mutually exclusive pair-level calendar-era groups, with patient-overlap disclosure.",
+    )
+    write_source_data(
+        ctx,
+        era_overlap,
+        "Fig1B_patient_overlap.csv",
+        ["results/calendar_era_patient_overlap_counts.csv"],
+        "Patient overlap across pair-exclusive calendar strata.",
     )
     write_source_data(
         ctx,
@@ -986,6 +1007,7 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         [
             "results/study_flow_counts.csv",
             "results/calendar_era_inference_counts.csv",
+            "results/calendar_era_patient_overlap_counts.csv",
         ],
         "Possible-year interval definitions and prespecified inferential roles.",
     )
@@ -1157,9 +1179,9 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
     era_specs = [
         (
             0.02,
-            "Discovery, unambiguous",
+            "Earlier, unambiguous",
             "calendar_discovery",
-            "Adjusted replication",
+            "Adjusted comparison",
             LIGHT_BLUE,
             BLUE,
         ),
@@ -1208,7 +1230,9 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         0.035,
         (
             f'{pairs("calendar_ambiguous"):,} boundary-crossing pairs were retained for counting '
-            "but excluded from all era-specific inference."
+            "but excluded from all era-specific inference.\n"
+            f"Pair assignments were mutually exclusive; {earlier_later_overlap} patients "
+            "contributed eligible pairs to both earlier and later strata."
         ),
         ha="center",
         va="center",
@@ -1313,11 +1337,12 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         source_files=[
             "Fig1A_analytical_roles.csv",
             "Fig1B_clinical_filtering.csv",
+            "Fig1B_patient_overlap.csv",
             "Fig1C_possible_year_rule.csv",
         ],
         panel_descriptions=[
             "Three nonoverlapping downstream analytical roles with explicit encoder-pretraining dependence.",
-            "Clinical filtering from the initial cohort through the corrected three-way calendar-era partition.",
+            "Clinical filtering through the corrected pair-level calendar-era partition, with patient-overlap disclosure.",
             "Possible-year interval rule with explicit ambiguous 2013/2014 boundary.",
         ],
     )
@@ -1808,7 +1833,7 @@ def figure5(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         primary_source,
         "Fig5A_B_calendar_later_remediation.csv",
         ["results/calendar_later_primary_remediation.csv"],
-        "Calendar-later primary, replication, missing-data, exclusion, and outcome-component analyses; presentation labels use neutral component terminology.",
+        "Calendar-later primary, earlier adjusted comparison, missing-data, exclusion, and outcome-component analyses; presentation labels use neutral component terminology.",
     )
     write_source_data(
         ctx,
@@ -1864,7 +1889,7 @@ def figure5(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         a,
         [
             f'Later adjusted\nn={int(a.iloc[0]["n"]):,}; {int(a.iloc[0]["subjects"]):,} patients',
-            f'Earlier adjusted replication\nn={int(a.iloc[1]["n"]):,}; {int(a.iloc[1]["subjects"]):,} patients',
+            f'Earlier adjusted comparison\nn={int(a.iloc[1]["n"]):,}; {int(a.iloc[1]["subjects"]):,} patients',
             f'Later unadjusted\nn={int(a.iloc[2]["n"]):,}; {int(a.iloc[2]["subjects"]):,} patients',
             f'Later complete case\nn={int(a.iloc[3]["n"]):,}; {int(a.iloc[3]["subjects"]):,} patients',
             f'Later multiple imputation\nn={int(a.iloc[4]["n"]):,}; {int(a.iloc[4]["subjects"]):,} patients',
@@ -1929,7 +1954,7 @@ def figure5(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
             "Fig5C_calendar_later_device_sensitivity.csv",
         ],
         panel_descriptions=[
-            "Calendar-era primary, replication, complete-case, and imputation estimates.",
+            "Calendar-era primary, earlier adjusted comparison, complete-case, and imputation estimates.",
             "Combined procedure exclusion and exact output-component estimates.",
             "Calendar-later device-label complete, strict-stable, and missing strata.",
         ],
@@ -2324,6 +2349,7 @@ def write_manifests(ctx: BuildContext, contact_sheet: Path) -> Path:
     expected_sources = {
         "results/study_flow_counts.csv",
         "results/calendar_era_inference_counts.csv",
+        "results/calendar_era_patient_overlap_counts.csv",
         "results/calendar_later_device_sensitivity.csv",
         "results/calendar_later_characteristics.csv",
         "results/calendar_later_primary_remediation.csv",
@@ -2428,6 +2454,7 @@ def load_all_data(ctx: BuildContext) -> dict[str, pd.DataFrame]:
     files = {
         "flow": "study_flow_counts.csv",
         "era": "calendar_era_inference_counts.csv",
+        "era_overlap": "calendar_era_patient_overlap_counts.csv",
         "characteristics": "calendar_later_characteristics.csv",
         "counts": "event_component_calendar_counts.csv",
         "quality": "expert_label_quality_stratified.csv",
@@ -2448,6 +2475,11 @@ def load_all_data(ctx: BuildContext) -> dict[str, pd.DataFrame]:
         data["era"],
         ["calendar_era", "n", "subjects", "inferential_use"],
         files["era"],
+    )
+    ensure_columns(
+        data["era_overlap"],
+        ["stratum_a", "stratum_b", "overlapping_patients", "interpretation"],
+        files["era_overlap"],
     )
     ensure_columns(
         data["characteristics"],

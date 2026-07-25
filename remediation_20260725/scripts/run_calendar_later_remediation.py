@@ -318,7 +318,7 @@ def main() -> None:
     )
     discovery_adjusted.update(
         {
-            "analysis_tier": "era_replication",
+            "analysis_tier": "era_stratified_adjusted_comparison",
             "study_endpoint_status": "post_hoc_exploratory_construct_assessment",
         }
     )
@@ -496,7 +496,7 @@ def main() -> None:
                 "calendar_era": "discovery_through_2013",
                 "n": int(len(discovery)),
                 "subjects": int(discovery["subject_id"].nunique()),
-                "inferential_use": "adjusted_replication_only",
+                "inferential_use": "adjusted_era_stratified_comparison",
             },
             {
                 "calendar_era": "ambiguous_2013_2014_boundary",
@@ -509,10 +509,66 @@ def main() -> None:
     era_count_path = RESULTS / "calendar_era_inference_counts.csv"
     era_counts.to_csv(era_count_path, index=False)
 
+    era_subjects = {
+        "earlier": set(discovery["subject_id"].tolist()),
+        "later": set(later["subject_id"].tolist()),
+        "ambiguous": set(ambiguous["subject_id"].tolist()),
+    }
+    overlap_rows = [
+        {
+            "stratum_a": "earlier",
+            "stratum_b": "later",
+            "overlapping_patients": len(
+                era_subjects["earlier"] & era_subjects["later"]
+            ),
+            "interpretation": (
+                "Pair assignments are mutually exclusive, but estimates are not "
+                "patient-independent across these two strata."
+            ),
+        },
+        {
+            "stratum_a": "earlier",
+            "stratum_b": "ambiguous",
+            "overlapping_patients": len(
+                era_subjects["earlier"] & era_subjects["ambiguous"]
+            ),
+            "interpretation": (
+                "Pair assignments are mutually exclusive; patients may contribute "
+                "different eligible stays or pairs to different strata."
+            ),
+        },
+        {
+            "stratum_a": "later",
+            "stratum_b": "ambiguous",
+            "overlapping_patients": len(
+                era_subjects["later"] & era_subjects["ambiguous"]
+            ),
+            "interpretation": (
+                "Pair assignments are mutually exclusive; patients may contribute "
+                "different eligible stays or pairs to different strata."
+            ),
+        },
+    ]
+    era_overlap = pd.DataFrame(overlap_rows)
+    era_overlap_path = RESULTS / "calendar_era_patient_overlap_counts.csv"
+    era_overlap.to_csv(era_overlap_path, index=False)
+
     checks = {
         "later_n": int(len(later)) == 1422,
         "discovery_n": int(len(discovery)) == 710,
         "ambiguous_n": int(len(ambiguous)) == 542,
+        "earlier_later_patient_overlap_is_5": int(
+            len(era_subjects["earlier"] & era_subjects["later"])
+        )
+        == 5,
+        "earlier_ambiguous_patient_overlap_is_21": int(
+            len(era_subjects["earlier"] & era_subjects["ambiguous"])
+        )
+        == 21,
+        "later_ambiguous_patient_overlap_is_24": int(
+            len(era_subjects["later"] & era_subjects["ambiguous"])
+        )
+        == 24,
         "ambiguous_not_in_inferential_results": not result["analysis"]
         .str.contains("ambiguous")
         .any(),
@@ -596,8 +652,10 @@ def main() -> None:
         "checks": checks,
         "calendar_era_rule": (
             "Later if the entire possible original-year interval is >=2014; "
-            "discovery if the entire interval is <=2013; crossing pairs count "
-            "only and receive no inferential estimate."
+            "earlier if the entire interval is <=2013; crossing pairs count only "
+            "and receive no inferential estimate. Pair assignments are mutually "
+            "exclusive, but five patients contribute eligible pairs to both the "
+            "earlier and later strata."
         ),
         "score_quartile_cutpoints": cutpoints,
         "multiplicity": {
@@ -629,6 +687,7 @@ def main() -> None:
                 spline_path,
                 mi_estimate_path,
                 era_count_path,
+                era_overlap_path,
                 device_path,
             ]
         },

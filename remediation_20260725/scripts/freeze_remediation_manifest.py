@@ -121,6 +121,9 @@ def main() -> None:
     calendar_counts = pd.read_csv(
         RESULTS / "calendar_era_inference_counts.csv"
     ).set_index("calendar_era")
+    calendar_overlap = pd.read_csv(
+        RESULTS / "calendar_era_patient_overlap_counts.csv"
+    ).set_index(["stratum_a", "stratum_b"])
     calendar_device = pd.read_csv(
         RESULTS / "calendar_later_device_sensitivity.csv"
     ).set_index("analysis")
@@ -460,6 +463,28 @@ def main() -> None:
                         "ambiguous_2013_2014_boundary", "n"
                     ]
                 ),
+                "patient_overlap_counts": {
+                    "earlier_later": int(
+                        calendar_overlap.loc[
+                            ("earlier", "later"), "overlapping_patients"
+                        ]
+                    ),
+                    "earlier_ambiguous": int(
+                        calendar_overlap.loc[
+                            ("earlier", "ambiguous"), "overlapping_patients"
+                        ]
+                    ),
+                    "later_ambiguous": int(
+                        calendar_overlap.loc[
+                            ("later", "ambiguous"), "overlapping_patients"
+                        ]
+                    ),
+                    "interpretation": (
+                        "Pair-level strata are mutually exclusive, but patients "
+                        "may contribute eligible pairs to multiple strata; the "
+                        "earlier/later comparison is not patient-independent."
+                    ),
+                },
                 "quartile_cutpoints": calendar_quartiles[
                     ["score_quartile", "lower_cutpoint", "upper_cutpoint"]
                 ].to_dict(orient="records"),
@@ -750,7 +775,12 @@ def main() -> None:
                     "the frozen-forward-head stress test supports direction "
                     "sensitivity because label inversion restores performance."
                 ),
-                "Calendar eras are ranges; boundary-crossing pairs remain ambiguous.",
+                (
+                    "Calendar eras are possible-year ranges; boundary-crossing "
+                    "pairs remain ambiguous, and the earlier/later comparison is "
+                    "not patient-independent because five patients contribute "
+                    "eligible pairs to both strata."
+                ),
                 (
                     "Primary incremental performance uses the "
                     f"{int(calendar_paired_incremental['n_pairs']):,}-pair "

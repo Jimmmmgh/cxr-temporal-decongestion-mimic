@@ -1,58 +1,43 @@
-# PLOS figure redesign report
+# PLOS v8 figure rebuild report
 
-Date: 2026-07-23
+Date: 25 July 2026
 
-## Verdict
+## Scope
 
-All six main figures were rejected as a visual set and rebuilt from frozen aggregate outputs. No patient-level records, radiograph pixels, embeddings, predictions, or model weights were used in the redraw.
+All six main figures were rebuilt from aggregate outputs frozen by
+`remediation_20260725/remediation_manifest.json`. The redraw uses no
+patient-level records, radiograph pixels, report text, identifiers, embeddings,
+predictions, or model weights.
 
-## Figure-level changes
+## Current figure set
 
-### Fig 1
+- **Fig 1:** downstream analytical roles, clinical-cohort filtering, and the
+  possible-year calendar rule. Calendar groups are mutually exclusive at the
+  pair level; five patients contributed eligible pairs to both the earlier and
+  later strata, so the adjusted estimates are not patient-independent.
+- **Fig 2:** reference-standard performance by released label-quality stratum,
+  using the frozen seed-20260722 heads as a sensitivity analysis distinct from
+  the five-seed ensemble.
+- **Fig 3:** five-seed ensemble macro-AUROC and paired-minus-current-image
+  differences with patient-clustered bootstrap intervals.
+- **Fig 4:** comparator differences and observed five-seed ranges. No confusion
+  matrix or calibration panel is included in the current main figure set.
+- **Fig 5:** later-period primary association, earlier adjusted comparison,
+  missing-data analyses, procedure exclusion, endpoint components, and
+  device-label sensitivities.
+- **Fig 6:** score quartiles, spline tests, subject-group-held-out incremental
+  performance, and the frozen-forward-head temporal-order stress test.
 
-- Previous weakness: branch populations and model workflow were compressed into a box chain, making independent analytical roles look partly serial.
-- Redesign: explicit one-to-three branching into development, expert benchmark, and clinical validation, followed by a separate paired-image clinical-interval panel.
-- Claim boundary shown in the figure: downstream subject separation does not make encoder pretraining MIMIC-independent.
+## Technical contract
 
-### Fig 2
-
-- Previous weakness: coverage and conditional accuracy were displayed as adjacent bars despite using different denominators; uncertainty was not visually prominent.
-- Redesign: separate panels, Wilson 95% confidence intervals, explicit numerators and denominators, and Cohen kappa.
-- Interpretation: high conditional accuracy is not misrepresented as high rule coverage.
-
-### Fig 3
-
-- Previous weakness: the principal paired-versus-current comparison was visible, but the matched improvement and its uncertainty were not the visual focus.
-- Redesign: absolute macro-AUROC and matched paired-minus-current differences are separated into two aligned panels with patient-clustered bootstrap intervals and sample sizes.
-
-### Fig 4
-
-- Previous weakness: confusion and pooled calibration content was dense, with insufficient distinction between class-specific behavior.
-- Redesign: two row-normalized confusion matrices plus class-specific paired-model reliability curves using redundant colors and marker shapes. Multiclass Brier score and top-label ECE are shown without implying that one scalar captures all class behavior.
-
-### Fig 5
-
-- Previous weakness: net-fluid-balance differences and mortality odds ratios were mixed in one forest despite different estimands and evidentiary roles.
-- Redesign: a single coherent net-fluid-balance estimand across discovery, later-era testing, incremental adjustment, current-only comparison, subsets, device-focused analyses, and alternate training.
-- Scientific emphasis: stable-device restrictions are highlighted because their confidence intervals include zero.
-
-### Fig 6
-
-- Previous weakness: the quartile lines lacked mortality uncertainty and could overstate continuity across four descriptive groups.
-- Redesign: net-balance medians with interquartile ranges and mortality percentages with Wilson 95% confidence intervals, explicit pair counts, and unadjusted/descriptive labeling.
-
-## Technical checks
-
-- Six figures at the PLOS double-column target width of 17.3 cm.
-- RGB LZW TIFF masters at 600 dpi.
-- Vector PDF companions with TrueType fonts.
-- Arial/Helvetica typography and minimum designed text size of 6.8 pt.
-- Okabe-Ito colorblind-safe palette with redundant marker shapes.
-- Color and grayscale contact sheets visually reviewed.
-- All figures embedded into Microsoft Word and reviewed on pages 6, 11, 13, 14, 17, and 18.
-- OpenXML validation: passed.
-- Automated tests: 18 of 18 passed.
-
-## Source data
-
-The folder `figure_source_data_plos_v2` contains aggregate CSV source files for every figure. The redraw script is `scripts/make_plos_figures_v2.py`.
+- Six double-column figures are generated in PNG, RGB LZW TIFF, and vector PDF.
+- TIFF upload files are audited for 600 dpi resolution and the journal size
+  limit.
+- Every plotted value has an aggregate CSV in
+  `figure_source_data_plos_v4/`; its frozen input is recorded in
+  `source_data_manifest.csv`.
+- The figures and a contact sheet are visually reviewed for clipping,
+  overlap, legibility, and semantic consistency after each final rebuild.
+- The current build entry point is
+  `scripts/build_plos_v8_tables_figures.py` with
+  `config/plos_v8_build.json`.

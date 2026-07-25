@@ -6,6 +6,6 @@ analytical_role,reference_effusion,Reference-standard pleural-effusion subset,41
 clinical_filter,clinical_initial,Initial first-eligible-pair clinical cohort,2719,2406,One primary radiograph pair per eligible ICU stay.
 clinical_filter,clinical_balance_available,Corrected exact-interval balance constructible,2719,2406,Corrected input and output components available.
 clinical_filter,clinical_after_plausibility,"After weight, dose, and normalized-balance filters",2674,2378,Corrected net-balance endpoint used.
-calendar_partition,calendar_discovery,Unambiguous discovery period,710,660,Latest possible original year <=2013; adjusted replication.
+calendar_partition,calendar_discovery,Unambiguous earlier period,710,660,Latest possible original year <=2013; adjusted era-stratified comparison.
 calendar_partition,calendar_ambiguous,Boundary-crossing period,542,487,"Crosses 2013/2014; count only, excluded from inference."
 calendar_partition,calendar_later,Unambiguous later period,1422,1280,Earliest possible original year >=2014; primary analysis.
