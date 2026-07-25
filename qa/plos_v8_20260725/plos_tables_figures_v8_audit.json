@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "build_id": "plos_v8_20260725",
+  "generated_at_utc": "2026-07-25T13:13:24.538304+00:00",
+  "journal": "PLOS Digital Health",
+  "official_figure_requirements_checked": {
+    "source": "https://journals.plos.org/digitalhealth/s/submit-now",
+    "required_upload_format": "TIFF or EPS",
+    "required_resolution_ppi": "300-600",
+    "maximum_upload_bytes": 10000000,
+    "applied": "RGB LZW TIFF at 600 dpi; vector PDF and 300-dpi PNG companions"
+  },
+  "frozen_remediation": {
+    "manifest": "remediation_20260725/remediation_manifest.json",
+    "manifest_sha256": "5961198154c4ecf859d98608eafd362e7acbdf00b44d0d38b9763d9114aa0e0c",
+    "generated_at_utc": "2026-07-25T11:05:01.352368Z",
+    "source_commit": "3c2e0f7517277021e58014e4dadd9b45edd5ff30",
+    "declared_file_count": 48,
+    "all_declared_hashes_verified_before_build": true,
+    "used_aggregate_files": {
+      "results/calendar_era_inference_counts.csv": "e8ed3c555a6ce81d1795338d3b121769604f7f5aa521fdb0eba62ba9b31d8791",
+      "results/calendar_era_patient_overlap_counts.csv": "5c6c8221344f319dffee76076c6a4f238ae0b959afb80ddbd50b50b6134d78c6",
+      "results/calendar_later_characteristics.csv": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093",
+      "results/calendar_later_device_sensitivity.csv": "c2ec8fb6fb177a812e913a3ceb4875f6324d6a9fbb0b58cceab21ffe89437726",
+      "results/calendar_later_incremental_model_performance.csv": "af56d0e7692d0aac994c1e2f9d577ea3a1e1610cc6ef9fbb73b7cefac91855b8",
+      "results/calendar_later_incremental_model_summary.csv": "ce5a72f849a344f81421820ea74f4dec394073cbf496e4254bdc9f1798ab27f0",
+      "results/calendar_later_primary_remediation.csv": "3ba790293dfe8be4b5f3dbe4d1779c9760c4e86fe284db4685c6a38d999a8aa9",
+      "results/calendar_later_score_quartiles.csv": "3964289b0f6f2e5f6146b87c99ebbc016e98347490553862e672d035c3d64179",
+      "results/calendar_later_spline_test.csv": "24448e41d6cfde32f44eebdaad2fabdec9d962a9312334c851dca042e52b8584",
+      "results/comparator_ensemble_metrics.csv": "1ecf5183fca8e9f8e2ba933fa140aad923710c6faef630effc9f50a6c24d27c6",
+      "results/comparator_pairwise_differences.csv": "cff8d81777526cce9359c3d012382406fd4c4da9d4ca37aba66a3c5c80a7cbd7",
+      "results/comparator_seed_summary.csv": "d874c0692f91db4b608c0cd9222832a35d7e53df68eef890d5ba4bbaeb1a618f",
+      "results/cross_order_stress_differences.csv": "d74f24b5aee86ac07aa78d9cd809f72ffd5fa5e5ce04311db385903b330adb0d",
+      "results/cross_order_stress_ensemble_metrics.csv": "d08c7a80c55dc8f75d3b442d588bd3404e458a229e6da2be6e662ad08706b925",
+      "results/event_component_calendar_counts.csv": "ef50e623127abc2fdb28795e5079a4e1c4735cbb58ec07764e07daf9231a4423",
+      "results/expert_label_quality_stratified.csv": "1550ac2ad196239426bda1b7bba05d36df73582912ffb07cfa580cab0c759097",
+      "results/study_flow_counts.csv": "d2f54bb11cc8cbaf65176d7b179c86270543544edb882aa0e08097eeda711d2b"
+    }
+  },
+  "scope_boundaries": {
+    "patient_level_data_read": false,
+    "radiograph_pixels_read": false,
+    "manuscript_sources_modified": false,
+    "ambiguous_calendar_boundary_used_for_inference": false,
+    "strict_device_missing_values_filled_or_treated_as_zero": false,
+    "oos_interval_definition": "2.5th and 97.5th empirical quantiles across ten subject-group-held-out splits"
+  },
+  "tables": [
+    {
+      "file": "table1_expert_performance.csv",
+      "rows": 12,
+      "columns": 7,
+      "sha256": "c92c6f116b62468c563826b11bb155cc2dd41df53e9bf26a9145e3c6468d2095",
+      "bytes": 1349,
+      "frozen_inputs": [
+        "results/comparator_ensemble_metrics.csv"
+      ],
+      "description": "Five-seed expert-set ensemble performance and prespecified controls."
+    },
+    {
+      "file": "table2_clinical_characteristics.csv",
+      "rows": 17,
+      "columns": 4,
+      "sha256": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093",
+      "bytes": 1973,
+      "frozen_inputs": [
+        "results/calendar_later_characteristics.csv"
+      ],
+      "description": "Corrected later-period clinical characteristics with explicit missingness."
+    },
+    {
+      "file": "table3_clinical_validation.csv",
+      "rows": 9,
+      "columns": 6,
+      "sha256": "ed07c2a6bbeba1f49e494e7e6e48bffa889698e2711b1b046267f897800a3bf9",
+      "bytes": 1416,
+      "frozen_inputs": [
+        "results/calendar_later_primary_remediation.csv"
+      ],
+      "description": "Calendar-era primary, adjusted comparison, missing-data, procedure-exclusion, and component analyses."
+    },
+    {
+      "file": "source_expert_label_quality.csv",
+      "rows": 6,
+      "columns": 15,
+      "sha256": "28300a0f4f968d321feda34e50ae9671570293bbbd389546360ae21846574d66",
+      "bytes": 1795,
+      "frozen_inputs": [
+        "results/expert_label_quality_stratified.csv"
+      ],
+      "description": "Expert benchmark performance stratified by label-source quality."
+    },
+    {
+      "file": "source_comparator_differences.csv",
+      "rows": 10,
+      "columns": 11,
+      "sha256": "a1cb16b6cc2fce7239228c445b91f36080464b59f471b43d4f2871891f389b2c",
+      "bytes": 1902,
+      "frozen_inputs": [
+        "results/comparator_pairwise_differences.csv"
+      ],
+      "description": "Patient-bootstrap paired-minus-control macro-AUROC differences."
+    },
+    {
+      "file": "source_calendar_later_sensitivities.csv",
+      "rows": 12,
+      "columns": 25,
+      "sha256": "3d3d0584e59efc4126ae2c9621cf1923656a24548712fe502754010745d02c64",
+      "bytes": 5942,
+      "frozen_inputs": [
+        "results/calendar_later_primary_remediation.csv",
+        "results/calendar_later_device_sensitivity.csv"
+      ],
+      "description": "Full calendar-later primary and device-label sensitivity results."
+    },
+    {
+      "file": "source_oos_incremental_performance.csv",
+      "rows": 8,
+      "columns": 13,
+      "sha256": "22567c79b3d1542432d475db4dd0c2c236cfbd167ab6bf92ffa8d2b0fb4e4ca1",
+      "bytes": 2617,
+      "frozen_inputs": [
+        "results/calendar_later_incremental_model_summary.csv"
+      ],
+      "description": "Calendar-later out-of-sample incremental performance over covariates across ten subject-group-held-out splits."
+    },
+    {
+      "file": "source_calendar_era_partition.csv",
+      "rows": 3,
+      "columns": 11,
+      "sha256": "903c318e6ab3fd0a8a889b402c2a749c6e864a407eb6440105b1504fd715f623",
+      "bytes": 505,
+      "frozen_inputs": [
+        "results/calendar_era_inference_counts.csv",
+        "results/event_component_calendar_counts.csv"
+      ],
+      "description": "Calendar-era partition with procedure-event counts; ambiguous rows remain count-only."
+    },
+    {
+      "file": "source_time_order_stress.csv",
+      "rows": 48,
+      "columns": 16,
+      "sha256": "c92177bd2797af031d0d9150a0c98dd80aa8d17a42d630716e3a7caa629d71bc",
+      "bytes": 7788,
+      "frozen_inputs": [
+        "results/cross_order_stress_ensemble_metrics.csv",
+        "results/cross_order_stress_differences.csv"
+      ],
+      "description": "Frozen-forward-head time-order stress metrics and patient-bootstrap differences."
+    },
+    {
+      "file": "source_comparator_seed_stability.csv",
+      "rows": 48,
+      "columns": 11,
+      "sha256": "fd1f62ad93a32add1b7793a770e3e21b832a670d1d9ba3f9c607bb17f9dfa499",
+      "bytes": 12469,
+      "frozen_inputs": [
+        "results/comparator_seed_summary.csv"
+      ],
+      "description": "Five-seed comparator stability summary."
+    }
+  ],
+  "table_manifest": {
+    "file": "tables_plos_v8/tables_manifest.csv",
+    "sha256": "1ab522cbcb2d506afc284eb824c019f4c7c1860065269cace182bab386c6d5fc"
+  },
+  "figure_source_data": [
+    {
+      "file": "Fig1A_analytical_roles.csv",
+      "rows": 5,
+      "columns": 6,
+      "sha256": "d9bf79928737f2f3a94f2bb11f8b1b3a9d2f31caf2d0b1ec9dd07023bff831cb",
+      "bytes": 762,
+      "frozen_inputs": [
+        "results/study_flow_counts.csv"
+      ],
+      "description": "Nonoverlapping downstream analytical roles and reference-standard target counts."
+    },
+    {
+      "file": "Fig1B_clinical_filtering.csv",
+      "rows": 6,
+      "columns": 6,
+      "sha256": "62b581923b2af38b20e4e6d71e8851b742d1603e586525909452199c7bfe17d2",
+      "bytes": 886,
+      "frozen_inputs": [
+        "results/study_flow_counts.csv",
+        "results/calendar_era_inference_counts.csv",
+        "results/calendar_era_patient_overlap_counts.csv"
+      ],
+      "description": "Clinical-cohort filtering and mutually exclusive pair-level calendar-era groups, with patient-overlap disclosure."
+    },
+    {
+      "file": "Fig1B_patient_overlap.csv",
+      "rows": 3,
+      "columns": 4,
+      "sha256": "5c6c8221344f319dffee76076c6a4f238ae0b959afb80ddbd50b50b6134d78c6",
+      "bytes": 466,
+      "frozen_inputs": [
+        "results/calendar_era_patient_overlap_counts.csv"
+      ],
+      "description": "Patient overlap across pair-exclusive calendar strata."
+    },
+    {
+      "file": "Fig1C_possible_year_rule.csv",
+      "rows": 3,
+      "columns": 8,
+      "sha256": "5e2db182007f2681628a23a6664ddec58014617491e984025c93746817152b05",
+      "bytes": 757,
+      "frozen_inputs": [
+        "results/study_flow_counts.csv",
+        "results/calendar_era_inference_counts.csv",
+        "results/calendar_era_patient_overlap_counts.csv"
+      ],
+      "description": "Possible-year interval definitions and prespecified inferential roles."
+    },
+    {
+      "file": "Fig2_expert_label_quality.csv",
+      "rows": 6,
+      "columns": 25,
+      "sha256": "a8335904fd372238769ff1c77b875a6d7321b1cf4916c7fe58dfd80372f2b29a",
+      "bytes": 3071,
+      "frozen_inputs": [
+        "results/expert_label_quality_stratified.csv"
+      ],
+      "description": "Expert performance stratified by target and expert-label quality."
+    },
+    {
+      "file": "Fig3_comparator_macro_auroc.csv",
+      "rows": 12,
+      "columns": 10,
+      "sha256": "bf2edefbb66cac62d1a0c03e87e73f25938d3186e0d461dee7125e74216a495a",
+      "bytes": 1672,
+      "frozen_inputs": [
+        "results/comparator_ensemble_metrics.csv"
+      ],
+      "description": "Five-seed ensemble macro AUROC for the paired model and all controls."
+    },
+    {
+      "file": "Fig4A_comparator_differences.csv",
+      "rows": 10,
+      "columns": 11,
+      "sha256": "bed75c17509a9a23f539b0d7d7b10edbdc3564b90bf2473da1dad101e0dc8d57",
+      "bytes": 1817,
+      "frozen_inputs": [
+        "results/comparator_pairwise_differences.csv"
+      ],
+      "description": "Patient-bootstrap paired-minus-control macro-AUROC differences."
+    },
+    {
+      "file": "Fig4B_seed_stability.csv",
+      "rows": 12,
+      "columns": 11,
+      "sha256": "2241f915dfe20ce633e69bee28cda73594eb801ff431bc45da7a28b36dd05256",
+      "bytes": 3167,
+      "frozen_inputs": [
+        "results/comparator_seed_summary.csv"
+      ],
+      "description": "Mean and observed range of macro AUROC over five random seeds."
+    },
+    {
+      "file": "Fig5A_B_calendar_later_remediation.csv",
+      "rows": 9,
+      "columns": 22,
+      "sha256": "58b405d956fae9bd9ac995b70849280922f646f088195044bf1aef2ee7d9160e",
+      "bytes": 4045,
+      "frozen_inputs": [
+        "results/calendar_later_primary_remediation.csv"
+      ],
+      "description": "Calendar-later primary, earlier adjusted comparison, missing-data, exclusion, and outcome-component analyses; presentation labels use neutral component terminology."
+    },
+    {
+      "file": "Fig5C_calendar_later_device_sensitivity.csv",
+      "rows": 3,
+      "columns": 16,
+      "sha256": "954aa4f4c516481113fb47c357afd9c9a3b3c154ab33e4d15b393eb67e682daa",
+      "bytes": 1594,
+      "frozen_inputs": [
+        "results/calendar_later_device_sensitivity.csv"
+      ],
+      "description": "Calendar-later device-label complete, strict-stable, and missing strata."
+    },
+    {
+      "file": "Fig6A_score_quartiles.csv",
+      "rows": 4,
+      "columns": 13,
+      "sha256": "575291c56dbc99155c92f8278099656283490719fbeaa4bf98eb23a61bf04614",
+      "bytes": 1089,
+      "frozen_inputs": [
+        "results/calendar_later_score_quartiles.csv"
+      ],
+      "description": "Calendar-later net-balance distribution by score quartile."
+    },
+    {
+      "file": "Fig6B_spline_test.csv",
+      "rows": 1,
+      "columns": 15,
+      "sha256": "6769e0841c6fe7af19df0910cc1c9ff9f053e3bcb2ba9522c30ca07c6875ed7e",
+      "bytes": 576,
+      "frozen_inputs": [
+        "results/calendar_later_spline_test.csv"
+      ],
+      "description": "Restricted cubic spline knots and overall/nonlinearity Wald tests."
+    },
+    {
+      "file": "Fig6C_oos_incremental_r2.csv",
+      "rows": 3,
+      "columns": 12,
+      "sha256": "d00f9527673b06bf7771630af855d8dfe0356bdb151ae35ca482c00b1b90a1a2",
+      "bytes": 872,
+      "frozen_inputs": [
+        "results/calendar_later_incremental_model_summary.csv"
+      ],
+      "description": "Calendar-later out-of-sample delta R-squared across subject-group-held-out splits."
+    },
+    {
+      "file": "Fig6C_oos_incremental_split_metrics.csv",
+      "rows": 40,
+      "columns": 21,
+      "sha256": "b635d701c79dffe0b849d4c95fbbb6f0b5a5bbb8da9a61db87ac920f1100accc",
+      "bytes": 13285,
+      "frozen_inputs": [
+        "results/calendar_later_incremental_model_performance.csv"
+      ],
+      "description": "Split-level calendar-later out-of-sample metrics underlying the empirical percentile ranges."
+    },
+    {
+      "file": "Fig6D_time_order_stress_metrics.csv",
+      "rows": 6,
+      "columns": 9,
+      "sha256": "0c2926974bd933b94c05e984393c5221481554433e209c6b845dbd471217f29a",
+      "bytes": 960,
+      "frozen_inputs": [
+        "results/cross_order_stress_ensemble_metrics.csv"
+      ],
+      "description": "Frozen-forward-head time-order stress macro AUROC."
+    },
+    {
+      "file": "Fig6D_time_order_stress_differences.csv",
+      "rows": 8,
+      "columns": 10,
+      "sha256": "18400d6e85778f3e05c8822cfa6ab7f6440bc60c0b1b82b333a2d95e7f8faa45",
+      "bytes": 1608,
+      "frozen_inputs": [
+        "results/cross_order_stress_differences.csv"
+      ],
+      "description": "Patient-bootstrap differences for the frozen-forward-head order stress."
+    }
+  ],
+  "source_data_manifest": {
+    "file": "figure_source_data_plos_v4/source_data_manifest.csv",
+    "sha256": "c38fea6b45a35b581ee8c4e26c206842b3f17296892f017eab364e29a8d6c34b"
+  },
+  "figures": [
+    {
+      "figure": "Fig1",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        8.2
+      ],
+      "source_data_files": [
+        "Fig1A_analytical_roles.csv",
+        "Fig1B_clinical_filtering.csv",
+        "Fig1B_patient_overlap.csv",
+        "Fig1C_possible_year_rule.csv"
+      ],
+      "panels": [
+        "Three nonoverlapping downstream analytical roles with explicit encoder-pretraining dependence.",
+        "Clinical filtering through the corrected pair-level calendar-era partition, with patient-overlap disclosure.",
+        "Possible-year interval rule with explicit ambiguous 2013/2014 boundary."
+      ],
+      "png": {
+        "file": "Fig1.png",
+        "bytes": 404818,
+        "sha256": "71e2efd2cbd02bcc48315f8f2f853ab91f7fd514b3d9509919aa97e5ec74fb02",
+        "pixels": [
+          2201,
+          2464
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 42,
+            "right": 55,
+            "top": 42,
+            "bottom": 56
+          },
+          "minimum_ink_margin_px": 42
+        }
+      },
+      "pdf": {
+        "file": "Fig1.pdf",
+        "bytes": 51390,
+        "sha256": "7f5d6ffc8f87a3493d548288a2ada600d15bd2594ee3eff160ed3944091200fa",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig1.tif",
+        "bytes": 1767688,
+        "sha256": "b1a0a6767ead83021dc3a026fe42a8f40ab415d53630edeeb9976ac0b9127c92",
+        "pixels": [
+          4403,
+          4928
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    },
+    {
+      "figure": "Fig2",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        4.25
+      ],
+      "source_data_files": [
+        "Fig2_expert_label_quality.csv"
+      ],
+      "panels": [
+        "Paired and current-only AUROC across label-quality strata.",
+        "Patient-bootstrap paired-minus-current AUROC differences."
+      ],
+      "png": {
+        "file": "Fig2.png",
+        "bytes": 187461,
+        "sha256": "a1f1ea5a1ce7708d2742bdefbf0dfb3cbec3d97d62ea62310620652e566d9c78",
+        "pixels": [
+          2166,
+          1292
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 44,
+            "right": 37,
+            "top": 53,
+            "bottom": 42
+          },
+          "minimum_ink_margin_px": 37
+        }
+      },
+      "pdf": {
+        "file": "Fig2.pdf",
+        "bytes": 49676,
+        "sha256": "c2784901c755234d1849c533179aee3a72b3e972fecb6fc4442ec06be313472c",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig2.tif",
+        "bytes": 644890,
+        "sha256": "cf81db282aa635513128bafeb592366faeb7d567b15083ea774f0fef59e3185a",
+        "pixels": [
+          4334,
+          2584
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    },
+    {
+      "figure": "Fig3",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        4.15
+      ],
+      "source_data_files": [
+        "Fig3_comparator_macro_auroc.csv"
+      ],
+      "panels": [
+        "Edema paired-model and comparator macro AUROC.",
+        "Pleural-effusion paired-model and comparator macro AUROC."
+      ],
+      "png": {
+        "file": "Fig3.png",
+        "bytes": 127872,
+        "sha256": "6d969898b2e18b45cb2fde0609a17ebfe4102d6bdbbc1d177f230e223ce3c548",
+        "pixels": [
+          2381,
+          1164
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 44,
+            "right": 44,
+            "top": 42,
+            "bottom": 42
+          },
+          "minimum_ink_margin_px": 42
+        }
+      },
+      "pdf": {
+        "file": "Fig3.pdf",
+        "bytes": 46889,
+        "sha256": "2d8b8f6d679cb0d5d4acf026016fd6ad6ac6f766db70e624562dab18e7ebed1c",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig3.tif",
+        "bytes": 580476,
+        "sha256": "dab143621bf63bf88c0731f3ccb4df2897e76d51833042ca3fd6fbf06f92ce9f",
+        "pixels": [
+          4766,
+          2330
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    },
+    {
+      "figure": "Fig4",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        4.65
+      ],
+      "source_data_files": [
+        "Fig4A_comparator_differences.csv",
+        "Fig4B_seed_stability.csv"
+      ],
+      "panels": [
+        "Paired-minus-control AUROC differences.",
+        "Five-seed macro-AUROC mean and observed range."
+      ],
+      "png": {
+        "file": "Fig4.png",
+        "bytes": 156436,
+        "sha256": "d038abd61f00abd1474a3cd66999061d717090cb5323d73a4dbb6b9d65331f8d",
+        "pixels": [
+          2164,
+          1407
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 44,
+            "right": 39,
+            "top": 53,
+            "bottom": 41
+          },
+          "minimum_ink_margin_px": 39
+        }
+      },
+      "pdf": {
+        "file": "Fig4.pdf",
+        "bytes": 48833,
+        "sha256": "d25adb54e5fbfba763ec3237b00675cbb1c8cc1370417b00bba3f05d1473446c",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig4.tif",
+        "bytes": 622012,
+        "sha256": "98b1e1889a94fa8c5366e7e87cbdf42193a1f5825041af548b26f71ec3b68f02",
+        "pixels": [
+          4331,
+          2815
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    },
+    {
+      "figure": "Fig5",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        7.0
+      ],
+      "source_data_files": [
+        "Fig5A_B_calendar_later_remediation.csv",
+        "Fig5C_calendar_later_device_sensitivity.csv"
+      ],
+      "panels": [
+        "Calendar-era primary, earlier adjusted comparison, complete-case, and imputation estimates.",
+        "Combined procedure exclusion and exact output-component estimates.",
+        "Calendar-later device-label complete, strict-stable, and missing strata."
+      ],
+      "png": {
+        "file": "Fig5.png",
+        "bytes": 318545,
+        "sha256": "7515edab1fead962dc8b38fe3f536f3dff2136d84c4910346b17d1e28f7fb722",
+        "pixels": [
+          3092,
+          2053
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 44,
+            "right": 44,
+            "top": 42,
+            "bottom": 42
+          },
+          "minimum_ink_margin_px": 42
+        }
+      },
+      "pdf": {
+        "file": "Fig5.pdf",
+        "bytes": 54304,
+        "sha256": "a6d6d81973d12eb67822c4e51c27badd148fb8aea9ffac45f106930b1c85b3e1",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig5.tif",
+        "bytes": 1304670,
+        "sha256": "54a8578ae36b4539d1465973bad2b2c603012baed64295950a249419e0f6a1dc",
+        "pixels": [
+          6181,
+          4104
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    },
+    {
+      "figure": "Fig6",
+      "status": "PASS",
+      "findings": [],
+      "canvas_inches": [
+        7.3,
+        6.65
+      ],
+      "source_data_files": [
+        "Fig6A_score_quartiles.csv",
+        "Fig6B_spline_test.csv",
+        "Fig6C_oos_incremental_r2.csv",
+        "Fig6C_oos_incremental_split_metrics.csv",
+        "Fig6D_time_order_stress_metrics.csv",
+        "Fig6D_time_order_stress_differences.csv"
+      ],
+      "panels": [
+        "Calendar-later net balance median and IQR by score quartile.",
+        "Restricted cubic spline knots and Wald test summary.",
+        "Calendar-later out-of-sample incremental delta R-squared across 10 subject-group splits (1422 pairs; 1280 patients).",
+        "Frozen-forward-head time-order stress with keep-label and inverted-label reversal."
+      ],
+      "png": {
+        "file": "Fig6.png",
+        "bytes": 338163,
+        "sha256": "b5c35a95abd06bd6409378ce7538ff84eb4b7d8f053d8c83a36d549cb59acbe4",
+        "pixels": [
+          2774,
+          1976
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "mode": "RGB",
+        "edge_margin_audit": {
+          "status": "PASS",
+          "finding": null,
+          "ink_margins_px": {
+            "left": 44,
+            "right": 44,
+            "top": 41,
+            "bottom": 41
+          },
+          "minimum_ink_margin_px": 41
+        }
+      },
+      "pdf": {
+        "file": "Fig6.pdf",
+        "bytes": 55585,
+        "sha256": "f3ff306c2f34b18aa762e1d47b465b7bd8399e8e789e18eb526f543ca3cc57bb",
+        "vector": true
+      },
+      "tiff": {
+        "file": "Fig6.tif",
+        "bytes": 1273056,
+        "sha256": "49c380cb3dad8098b6d1d688572b50821e92e6833328dd4ca803a34e0c646850",
+        "pixels": [
+          5525,
+          3955
+        ],
+        "dpi": [
+          600.0,
+          600.0
+        ],
+        "mode": "RGB",
+        "compression": "tiff_lzw",
+        "within_upload_limit": true
+      }
+    }
+  ],
+  "contact_sheet": {
+    "file": "qa/plos_v8_20260725/plos_figures_v8_contact_sheet.png",
+    "sha256": "d68c2d0f12d948000073e033c8b5f873b76a6a90ed07e40eabd6b431d38c42be",
+    "visual_review_status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  "findings": []
+}

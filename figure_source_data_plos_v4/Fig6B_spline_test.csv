@@ -1,0 +1,2 @@
+analysis,n,subjects,knot_percentiles,knots,nonlinear_basis_df,nonlinearity_wald_chi2,nonlinearity_p_value,overall_score_df,overall_score_wald_chi2,overall_score_p_value,covariance,adjustment,analysis_tier,multiplicity_family
+calendar_later_adjusted_restricted_cubic_spline,1422,1280,5|35|65|95,-0.586286485195|-0.169157219678|0.109277065098|0.642332270741,2,1.9728300129121543,0.3729111817014078,3,28.46275910214755,2.9039827844050544e-06,subject_cluster_robust,same covariates and missing indicators as primary model,exploratory_shape_check,spline_nonlinearity_single_test

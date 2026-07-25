@@ -1,9 +1,0 @@
-role,quantity,value,detail
-Source,MIMIC-CXR-JPG images,377110,
-Development,Candidate radiograph pairs,37975,Expert and clinical subjects excluded
-Expert benchmark,Expert-labeled pair pool,1045,800 subjects
-Expert benchmark,Pulmonary-edema labels,266,241 subjects
-Expert benchmark,Pleural-effusion labels,411,370 subjects
-Clinical validation,Filtered first eligible pairs,2672,2376 subjects
-Clinical validation,Discovery era 2008-2013,1674,1475 subjects
-Clinical validation,Later era 2014-2016,998,901 subjects

@@ -1,0 +1,6 @@
+section,node_key,label,pairs,patients,detail
+analytical_role,development_candidates,Report-supervised development and tuning candidates,37975,12493,Reference-standard and clinical-cohort subjects excluded.
+analytical_role,reference_total,Resolvable MS-CXR-T reference-standard pairs,1045,800,No reference label was used for fitting or selection.
+analytical_role,reference_edema,Reference-standard edema subset,266,241,Three-class improving/stable/worsening reference labels.
+analytical_role,reference_effusion,Reference-standard pleural-effusion subset,411,370,Three-class improving/stable/worsening reference labels.
+clinical_filter,clinical_initial,Initial first-eligible-pair clinical cohort,2719,2406,One primary radiograph pair per eligible ICU stay.

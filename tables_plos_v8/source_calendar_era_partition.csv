@@ -1,0 +1,4 @@
+calendar_era,n,subjects_x,inferential_use,subset,pairs,subjects_y,rrt_active_pairs,thoracic_drain_positive_pairs,chest_tube_placed_pairs,any_rrt_or_thoracic_pairs
+later_from_2014,1422,1280,primary_remediation_and_sensitivity,calendar_later_unambiguous,1422,1280,30,166,5,195
+discovery_through_2013,710,660,adjusted_era_stratified_comparison,calendar_discovery_unambiguous,710,660,14,124,2,136
+ambiguous_2013_2014_boundary,542,487,count_only_no_inference,calendar_ambiguous_boundary,542,487,13,83,2,93

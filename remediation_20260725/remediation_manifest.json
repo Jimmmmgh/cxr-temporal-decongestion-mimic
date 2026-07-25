@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "remediation_id": "cxr-decongestion-response-remediation-20260725-v1",
+  "generated_at_utc": "2026-07-25T11:05:01.352368Z",
+  "source_commit": "3c2e0f7517277021e58014e4dadd9b45edd5ff30",
+  "files": {
+    "results/calendar_era_inference_counts.csv": "e8ed3c555a6ce81d1795338d3b121769604f7f5aa521fdb0eba62ba9b31d8791",
+    "results/calendar_era_patient_overlap_counts.csv": "5c6c8221344f319dffee76076c6a4f238ae0b959afb80ddbd50b50b6134d78c6",
+    "results/calendar_later_characteristics.csv": "3db4d203441ace47dac4868d2ed9dd33495ce34d2cac7b768f0ff54e59a79093",
+    "results/calendar_later_device_sensitivity.csv": "c2ec8fb6fb177a812e913a3ceb4875f6324d6a9fbb0b58cceab21ffe89437726",
+    "results/calendar_later_incremental_model_performance.csv": "af56d0e7692d0aac994c1e2f9d577ea3a1e1610cc6ef9fbb73b7cefac91855b8",
+    "results/calendar_later_incremental_model_summary.csv": "ce5a72f849a344f81421820ea74f4dec394073cbf496e4254bdc9f1798ab27f0",
+    "results/calendar_later_missingness.csv": "7c989da56a3504381f3d291a2f3b0c53c834a31ffbc5e53841f4bb8004efc261",
+    "results/calendar_later_multiple_imputation_estimates.csv": "2255d4b2a31f678a9abaa306781aa2b3739f6f1b88df12a51aa71ed3ace1f4de",
+    "results/calendar_later_primary_remediation.csv": "3ba790293dfe8be4b5f3dbe4d1779c9760c4e86fe284db4685c6a38d999a8aa9",
+    "results/calendar_later_score_quartiles.csv": "3964289b0f6f2e5f6146b87c99ebbc016e98347490553862e672d035c3d64179",
+    "results/calendar_later_spline_test.csv": "24448e41d6cfde32f44eebdaad2fabdec9d962a9312334c851dca042e52b8584",
+    "results/clinical_robustness_associations.csv": "329605488fe8117d3095e2d0f84908fa52127750eb768fea7f69692b64342fb5",
+    "results/comparator_ensemble_metrics.csv": "1ecf5183fca8e9f8e2ba933fa140aad923710c6faef630effc9f50a6c24d27c6",
+    "results/comparator_pairwise_differences.csv": "cff8d81777526cce9359c3d012382406fd4c4da9d4ca37aba66a3c5c80a7cbd7",
+    "results/comparator_seed_metrics.csv": "4cf114ff746e98e8cdcc8027e086b549c76dbd5705104726569fc7dac27dc957",
+    "results/comparator_seed_summary.csv": "d874c0692f91db4b608c0cd9222832a35d7e53df68eef890d5ba4bbaeb1a618f",
+    "results/cross_order_stress_differences.csv": "d74f24b5aee86ac07aa78d9cd809f72ffd5fa5e5ce04311db385903b330adb0d",
+    "results/cross_order_stress_ensemble_metrics.csv": "d08c7a80c55dc8f75d3b442d588bd3404e458a229e6da2be6e662ad08706b925",
+    "results/cross_order_stress_seed_metrics.csv": "c4fb90380fb09251d53940db986c359140c510514eec452ff95f3be77f1ce35b",
+    "results/event_component_calendar_counts.csv": "ef50e623127abc2fdb28795e5079a4e1c4735cbb58ec07764e07daf9231a4423",
+    "results/event_component_calendar_sensitivity.csv": "ee15f7fdfad07632ea6daedf9155d254db3dc3e0387b89d404314b77cac940a8",
+    "results/expert_label_quality_stratified.csv": "1550ac2ad196239426bda1b7bba05d36df73582912ffb07cfa580cab0c759097",
+    "results/incremental_model_performance.csv": "b8ebc2b3645cc94c27447efc9b85ff9ff9d98d8ce78213b8891dad15f355dbe3",
+    "results/incremental_model_summary.csv": "a5d9f38dbfce057be001bb11946dac210dfa2841c6ad6f9c29e628a85902d32d",
+    "results/multiple_imputation_estimates.csv": "4958ed6b09824b12f70bcee6fe32adceae388d2404b679d894850944523e4b75",
+    "results/output_procedure_feasibility.csv": "024a615f027a496dd88ab3f538491705f79d2ca761661c0ee6ba04007632f06d",
+    "results/prespecified_clinical_outcomes.csv": "82bf7699750dc1346dcd8e49069712484ec0f4f6deed64d3bdcf17e85c3d633c",
+    "results/strict_device_subset_counts.csv": "2398fe7d7c9b3ab212892d862d01f8608e7bb16d9bf96409f2deef012e556f3b",
+    "results/study_flow_counts.csv": "d2f54bb11cc8cbaf65176d7b179c86270543544edb882aa0e08097eeda711d2b",
+    "results/temporal_era_counts.csv": "977815cf223d871027b4fb990d92b8d5cfd80fd22d989a8b0f8a62f36e495ba0",
+    "qa/anchor_year_identifiability_audit.json": "74699a802b295d14cb097b3b9d31b38f788f3e462250c0e9fee6d019be248fc3",
+    "qa/calendar_later_characteristics_audit.json": "0c4679e761a2f03625b18b236bd1427d5ce02268fa6d67803d2b7600a075a63f",
+    "qa/calendar_later_incremental_model_audit.json": "b7260a577f2dc7890c4c25aa0707576c0976b3337015e6d72f4ebd72944458d6",
+    "qa/calendar_later_remediation_audit.json": "f2b05f6538ebdb97e6cfcfb66dc14b08570f3187b5d95f974db878552642d9e5",
+    "qa/comparator_analysis_audit.json": "c387b81b5fac06e6476ef7c53ac8ca0409904c2aab980f509e22af3e87e0149f",
+    "qa/comparator_validation_assertions.json": "6097ed5b84be04d1ea90d875358f2784efb5f2196f3c50a9e483244381884f16",
+    "qa/cross_order_stress_assertions.json": "e62c40d7f6e914afd66a829275c91c31c4f5bf4220097dbb1150a22eb27baccc",
+    "qa/cross_order_stress_audit.json": "ac2ea178005616802967a27e63a1aa03f20b08038ce51e0b0d98b19983496cc2",
+    "qa/environment.json": "47de93c183e3483c875c1caaeb54429cd45e62a0134e77847eedee73bdfa2a47",
+    "qa/event_component_calendar_sensitivity_audit.json": "d0394dee4eaf2ac4f903f0dcfd61daff6f5ce24817ce21b75d7ca811f543abc6",
+    "qa/excluded_sections_integrity_baseline.json": "016ba5d994172cd2649ceb039df892e52ce274a734c19fcef3a22cbee587e5f0",
+    "qa/interval_output_component_extraction_audit.json": "991e36929e06c88db759c923d8413d45391e678ed0f75cf1482f9b7ade41a516",
+    "qa/output_manifest.json": "ecfd0d108e5c8ad9a551439f83bd7893903de7f0a6e992bdc4b7bab0c566b160",
+    "qa/source_field_availability.json": "1e042bf7b6725493b24dc2ab3248962084f2b943c00b2178fc7082b894e81e2a",
+    "qa/study_flow_counts_audit.json": "d7c867bde2f20cf7c81ab266710b3092da04b4239426d92b92f1fd9a2a81e133",
+    "qa/temporal_comparator_embedding_audit.json": "70ad546b5655cf834d4adebe14ae7bd25570a4623e4d14ecef3e540ea569787f",
+    "qa/temporal_era_mapping_audit.json": "4d29340fd4e20f958f886e8a0e1482f373d6a6d9a4016776a826cddf6807dde3",
+    "qa/validation_assertions.json": "f9a4c5b98784eb23ec291115c5d3e7e7d5e5b633f4418e10148c7f77932b3853"
+  },
+  "summary": {
+    "status": "PASS_WITH_MATERIAL_SENSITIVITY_LIMITATIONS",
+    "status_scope": "aggregate_analysis_outputs_only",
+    "submission_readiness": "NOT_ASSESSED_BY_THIS_MANIFEST",
+    "author_confirmation": "NOT_ASSESSED_BY_THIS_MANIFEST",
+    "aggregate_files_hashed": 48,
+    "clinical_primary": {
+      "cohort": "calendar_later_unambiguous",
+      "n": 1422,
+      "effect_per_0_5_score": -0.2105563859667891,
+      "ci_low": -0.2890018628995625,
+      "ci_high": -0.1321109090340158,
+      "p_holm": 2.869202669943866e-07
+    },
+    "complete_case": {
+      "cohort": "calendar_later_unambiguous",
+      "n": 375,
+      "effect_per_0_5_score": -0.0688355900797641,
+      "ci_low": -0.2201979903881703,
+      "ci_high": 0.0825268102286421
+    },
+    "multiple_imputation": {
+      "cohort": "calendar_later_unambiguous",
+      "imputations": 20,
+      "n": 1422,
+      "effect_per_0_5_score": -0.215560777214939,
+      "ci_low": -0.2953363565700393,
+      "ci_high": -0.1357851978598387
+    },
+    "strict_stable_device": {
+      "cohort": "calendar_later_unambiguous",
+      "n": 685,
+      "effect_per_0_5_score": -0.1426741482041915,
+      "ci_low": -0.2749470880861069,
+      "ci_high": -0.0104012083222762
+    },
+    "legacy_anchor_group_audit": {
+      "status": "legacy_audit_only_not_current_primary",
+      "clinical_primary": {
+        "n": 998,
+        "effect_per_0_5_score": -0.207389246168253,
+        "ci_low": -0.3078868312536718,
+        "ci_high": -0.1068916610828343,
+        "p_holm": 0.0005764663586307
+      },
+      "complete_case": {
+        "n": 273,
+        "effect_per_0_5_score": 0.0395453944090601,
+        "ci_low": -0.1600722412515571,
+        "ci_high": 0.2391630300696774
+      },
+      "multiple_imputation": {
+        "imputations": 20,
+        "n": 998,
+        "effect_per_0_5_score": -0.2073295677015381,
+        "ci_low": -0.3095970702427414,
+        "ci_high": -0.1050620651603348
+      },
+      "strict_stable_device": {
+        "n": 495,
+        "effect_per_0_5_score": -0.0827121612204158,
+        "ci_low": -0.2463256514952854,
+        "ci_high": 0.0809013290544537
+      }
+    },
+    "event_component_supplement": {
+      "legacy_all_output_reproduction_max_absolute_difference_ml": 0.0,
+      "corrected_output_decomposition_max_absolute_difference_ml": 0.0,
+      "irrigant_correction_max_absolute_difference_ml": 0.0,
+      "official_urine_effect": 0.1040433331649181,
+      "official_urine_ci": [
+        0.0370354786313803,
+        0.1710511876984558
+      ],
+      "exclude_any_rrt_or_thoracic_n": 851,
+      "exclude_any_rrt_or_thoracic_effect": -0.2430262825325568
+    },
+    "calendar_era_supplement": {
+      "unambiguous_later_n": 1422,
+      "unambiguous_later_effect": -0.2105563859667891,
+      "boundary_crossing_pairs_filtered_analysis": 542
+    },
+    "calendar_later_primary_remediation": {
+      "later_n": 1422,
+      "later_subjects": 1280,
+      "adjusted_effect": -0.2105563859667891,
+      "adjusted_ci": [
+        -0.2890018628995625,
+        -0.1321109090340158
+      ],
+      "unadjusted_effect": -0.2173457497479219,
+      "unadjusted_ci": [
+        -0.2990342395607212,
+        -0.1356572599351227
+      ],
+      "complete_case_n": 375,
+      "complete_case_effect": -0.0688355900797641,
+      "multiple_imputation_effect": -0.215560777214939,
+      "discovery_n": 710,
+      "discovery_adjusted_effect": -0.1778566723443852,
+      "ambiguous_n_count_only": 542,
+      "patient_overlap_counts": {
+        "earlier_later": 5,
+        "earlier_ambiguous": 21,
+        "later_ambiguous": 24,
+        "interpretation": "Pair-level strata are mutually exclusive, but patients may contribute eligible pairs to multiple strata; the earlier/later comparison is not patient-independent."
+      },
+      "quartile_cutpoints": [
+        {
+          "score_quartile": "Q1",
+          "lower_cutpoint": -0.938916265964508,
+          "upper_cutpoint": -0.2657599523663521
+        },
+        {
+          "score_quartile": "Q2",
+          "lower_cutpoint": -0.2657599523663521,
+          "upper_cutpoint": -0.0170864090323448
+        },
+        {
+          "score_quartile": "Q3",
+          "lower_cutpoint": -0.0170864090323448,
+          "upper_cutpoint": 0.2317293658852577
+        },
+        {
+          "score_quartile": "Q4",
+          "lower_cutpoint": 0.2317293658852577,
+          "upper_cutpoint": 0.9757877588272096
+        }
+      ],
+      "spline_nonlinearity_p": 0.3729111817014078,
+      "exact_official_urine_effect": 0.1061387608339083,
+      "net_urine_only_effect": -0.1734542460669064,
+      "nonurine_component_effect": 0.0371021398998827,
+      "combined_exclusion_n": 1227,
+      "combined_exclusion_effect": -0.2184832350538627
+    },
+    "calendar_later_device_sensitivity": {
+      "multiplicity": "Same-estimand sensitivity; nominal p values retained and not added to the primary multiplicity family.",
+      "device_labels_complete": {
+        "n": 728,
+        "subjects": 689,
+        "effect": -0.1373094023842731,
+        "ci": [
+          -0.2623928282156387,
+          -0.0122259765529075
+        ]
+      },
+      "strict_stable_device": {
+        "definition": "Both labels observed and exactly equal; no missing-to-zero fill.",
+        "n": 685,
+        "subjects": 648,
+        "effect": -0.1426741482041915,
+        "ci": [
+          -0.2749470880861069,
+          -0.0104012083222762
+        ]
+      },
+      "device_label_missing": {
+        "n": 694,
+        "subjects": 652,
+        "effect": -0.2743517844584976,
+        "ci": [
+          -0.3746814207529366,
+          -0.1740221481640586
+        ]
+      }
+    },
+    "group_holdout_incremental_performance": {
+      "cohort": "calendar_later_unambiguous",
+      "n_pairs": 1422,
+      "subjects": 1280,
+      "loop_equivalent_transform": "log1p",
+      "splits": 10,
+      "range_type": "empirical_2.5th_to_97.5th_percentile_across_10_splits_not_confidence_interval",
+      "paired_delta_r2_mean": 0.0184426137393984,
+      "paired_delta_r2_split_quantile_low": -0.0027935250899055,
+      "paired_delta_r2_split_quantile_high": 0.0300698503001099,
+      "paired_delta_rmse_mean": -0.0102483993744665,
+      "paired_delta_rmse_split_quantile_low": -0.019747807962956,
+      "paired_delta_rmse_split_quantile_high": 0.0013789539154896
+    },
+    "legacy_anchor_group_holdout_incremental_performance": {
+      "status": "legacy_audit_only_not_current_calendar_later_result",
+      "cohort": "anchor_year_group_2014_2016",
+      "n_pairs": 998,
+      "subjects": 901,
+      "loop_equivalent_transform": "raw_untransformed",
+      "splits": 10,
+      "range_type": "empirical_2.5th_to_97.5th_percentile_across_10_splits_not_confidence_interval",
+      "paired_delta_r2_mean": 0.0102691542426569,
+      "paired_delta_r2_split_quantile_low": -0.0145783593766173,
+      "paired_delta_r2_split_quantile_high": 0.0289951066361934
+    },
+    "expert_comparator_macro_auroc": {
+      "edema": {
+        "paired_original": 0.8162577710569966,
+        "current_only": 0.6763528319163061,
+        "prior_only": 0.6566949968873955,
+        "reversed": 0.8034031435084928,
+        "shuffled_prior": 0.6732479896453766,
+        "metadata": 0.4479215350916226
+      },
+      "pleural_effusion": {
+        "paired_original": 0.7576455699543447,
+        "current_only": 0.5959434546037014,
+        "prior_only": 0.6377762442317764,
+        "reversed": 0.7520465211833843,
+        "shuffled_prior": 0.6028509708563706,
+        "metadata": 0.5558443938722505
+      }
+    },
+    "retrained_reversed_information_control": {
+      "edema": {
+        "paired_minus_reversed": 0.0128546275485037,
+        "ci_low": -0.011929562662351,
+        "ci_high": 0.0374690520342416,
+        "p_holm": 0.5737131434282858
+      },
+      "pleural_effusion": {
+        "paired_minus_reversed": 0.0055990487709604,
+        "ci_low": -0.0186852546418115,
+        "ci_high": 0.0295466110412853,
+        "p_holm": 0.6596701649175413
+      }
+    },
+    "frozen_forward_cross_order_stress": {
+      "edema": {
+        "forward_macro_auroc": 0.8162577710569966,
+        "reversed_keep_original_labels_macro_auroc": 0.3218576900179588,
+        "reversed_invert_labels_macro_auroc": 0.7924459753756072,
+        "forward_minus_reversed_inverted": 0.0238117956813893,
+        "difference_ci_low": -0.0079658026365629,
+        "difference_ci_high": 0.0568004222580501
+      },
+      "pleural_effusion": {
+        "forward_macro_auroc": 0.7576455699543447,
+        "reversed_keep_original_labels_macro_auroc": 0.3587540515575518,
+        "reversed_invert_labels_macro_auroc": 0.7464907685547217,
+        "forward_minus_reversed_inverted": 0.0111548013996228,
+        "difference_ci_low": -0.0247368629600562,
+        "difference_ci_high": 0.0434711462539004
+      }
+    },
+    "expert_quality_rows": 6,
+    "claim_boundaries": [
+      "The calendar-later complete-case estimate crosses the null; device-complete and strict observed-and-stable estimates are attenuated relative to the device-label-missing subset.",
+      "A retrained reversed head only shows retained information; the frozen-forward-head stress test supports direction sensitivity because label inversion restores performance.",
+      "Calendar eras are possible-year ranges; boundary-crossing pairs remain ambiguous, and the earlier/later comparison is not patient-independent because five patients contribute eligible pairs to both strata.",
+      "Primary incremental performance uses the 1,422-pair calendar-unambiguous later cohort and log1p loop-equivalent dose; the 998-pair anchor-group analysis is retained only as a legacy audit.",
+      "Frozen BioViL-T pretraining used MIMIC-CXR.",
+      "Observational associations are not causal treatment effects."
+    ]
+  }
+}

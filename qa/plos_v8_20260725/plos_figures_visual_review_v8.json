@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "reviewed_at_utc": "2026-07-25T11:05:40.7555444Z",
+  "reviewer": "Codex independent visual review",
+  "remediation_manifest_sha256": "5961198154c4ecf859d98608eafd362e7acbdf00b44d0d38b9763d9114aa0e0c",
+  "figure_audit_sha256": "9cdc58cc70900ad0d877bbe8ad0374ef52c3fd8d715de5a803feddc893f357d0",
+  "contact_sheet": {
+    "file": "plos_figures_v8_contact_sheet.png",
+    "sha256": "d68c2d0f12d948000073e033c8b5f873b76a6a90ed07e40eabd6b431d38c42be"
+  },
+  "reviewed_png_sha256": {
+    "Fig1.png": "71e2efd2cbd02bcc48315f8f2f853ab91f7fd514b3d9509919aa97e5ec74fb02",
+    "Fig2.png": "a1f1ea5a1ce7708d2742bdefbf0dfb3cbec3d97d62ea62310620652e566d9c78",
+    "Fig3.png": "6d969898b2e18b45cb2fde0609a17ebfe4102d6bdbbc1d177f230e223ce3c548",
+    "Fig4.png": "d038abd61f00abd1474a3cd66999061d717090cb5323d73a4dbb6b9d65331f8d",
+    "Fig5.png": "7515edab1fead962dc8b38fe3f536f3dff2136d84c4910346b17d1e28f7fb722",
+    "Fig6.png": "b5c35a95abd06bd6409378ce7538ff84eb4b7d8f053d8c83a36d549cb59acbe4"
+  },
+  "findings": {
+    "clipping": false,
+    "text_overlap": false,
+    "legend_overlap": false,
+    "truncated_labels": false,
+    "unreadable_text": false,
+    "missing_panel_labels": false,
+    "inconsistent_axes_or_units": false
+  },
+  "notes": [
+    "All six current PNG files and the refreshed contact sheet were inspected at original resolution after the final manifest freeze and the explicit calendar-stratum patient-overlap disclosure.",
+    "No clipping, text, legend, or data overlap, truncated labels, missing panel labels, or inconsistent axes or units were observed.",
+    "Fig 1 spans the defensible 2009-2019 possible-year range and visibly states that five patients contributed eligible pairs to both earlier and later strata; Fig 5 uses earlier adjusted comparison and urine-only net balance terminology.",
+    "Current audit hashes match the reviewed files; automated edge-margin and TIFF RGB, LZW, 600-dpi, and upload-size checks passed."
+  ]
+}

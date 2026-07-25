@@ -1,0 +1,7 @@
+target,condition,metric,value,ci_low,ci_high,ci_method,seeds_ensembled,expert_n
+edema,forward_original,macro_auroc,0.8162577710569966,0.7792164805494498,0.8538475326535032,subject_clustered_bootstrap,5,266
+edema,forward_head_on_reversed_keep_labels,macro_auroc,0.3218576900179588,0.2885174685006215,0.3565280778084247,subject_clustered_bootstrap,5,266
+edema,forward_head_on_reversed_invert_labels,macro_auroc,0.7924459753756072,0.7485068825857681,0.8343356685423884,subject_clustered_bootstrap,5,266
+pleural_effusion,forward_original,macro_auroc,0.7576455699543447,0.7211652282582145,0.7947689787041775,subject_clustered_bootstrap,5,411
+pleural_effusion,forward_head_on_reversed_keep_labels,macro_auroc,0.3587540515575518,0.3319137987909598,0.3876884937887869,subject_clustered_bootstrap,5,411
+pleural_effusion,forward_head_on_reversed_invert_labels,macro_auroc,0.7464907685547217,0.7091272063521542,0.7839149757490383,subject_clustered_bootstrap,5,411

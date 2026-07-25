@@ -1,0 +1,13 @@
+target,mode,metric,value,ci_low,ci_high,ci_method,seeds_ensembled,expert_n,expert_subjects
+edema,paired_original,macro_auroc,0.8162577710569966,0.7792164805494498,0.8538475326535032,subject_clustered_bootstrap,5,266,241
+edema,current_only,macro_auroc,0.6763528319163061,0.6266925153304844,0.7248099827417532,subject_clustered_bootstrap,5,266,241
+edema,prior_only,macro_auroc,0.6566949968873955,0.6076220411930664,0.7065184392061358,subject_clustered_bootstrap,5,266,241
+edema,reversed,macro_auroc,0.8034031435084928,0.7628841358814976,0.8404529493585257,subject_clustered_bootstrap,5,266,241
+edema,shuffled_prior,macro_auroc,0.6732479896453766,0.6224378957305192,0.7237024765039664,subject_clustered_bootstrap,5,266,241
+edema,metadata,macro_auroc,0.4479215350916226,0.4033000286035732,0.4949774999261426,subject_clustered_bootstrap,5,266,241
+pleural_effusion,paired_original,macro_auroc,0.7576455699543447,0.7211652282582145,0.7947689787041775,subject_clustered_bootstrap,5,411,370
+pleural_effusion,current_only,macro_auroc,0.5959434546037014,0.5545886241358711,0.6351264945876647,subject_clustered_bootstrap,5,411,370
+pleural_effusion,prior_only,macro_auroc,0.6377762442317764,0.5920537355183041,0.6820548706476042,subject_clustered_bootstrap,5,411,370
+pleural_effusion,reversed,macro_auroc,0.7520465211833843,0.7116654712589886,0.7881226581697922,subject_clustered_bootstrap,5,411,370
+pleural_effusion,shuffled_prior,macro_auroc,0.6028509708563706,0.5611361979389586,0.6440722962960252,subject_clustered_bootstrap,5,411,370
+pleural_effusion,metadata,macro_auroc,0.5558443938722505,0.5117864346763549,0.5987839789754985,subject_clustered_bootstrap,5,411,370

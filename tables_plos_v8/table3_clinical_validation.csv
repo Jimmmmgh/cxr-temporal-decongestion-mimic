@@ -1,8 +1,10 @@
-Analysis,Population,Outcome,Adjusted effect per 0.5 score (95% CI),P value,n (patients)
-Paired temporal model,Discovery 2008-2013,"Net balance, mL/kg/h","-0.250 (-0.328, -0.173)",<.001,1674 (1475)
-Paired temporal model,Later era 2014-2016,"Net balance, mL/kg/h","-0.198 (-0.300, -0.095)",<.001,998 (901)
-Paired temporal model,Later era 2014-2016,"Fluid output, mL/kg/h","0.121 (0.044, 0.198)",.002,998 (901)
-Paired temporal model,"Later era, same view","Net balance, mL/kg/h","-0.197 (-0.299, -0.094)",<.001,995 (898)
-Paired temporal model,"Later era, stable device","Net balance, mL/kg/h","-0.103 (-0.225, 0.019)",.097,669 (626)
-Paired temporal model,"Later era, adjusted for current-only score","Net balance, mL/kg/h","-0.189 (-0.307, -0.070)",.002,998 (901)
-Current-image-only comparator,Later era 2014-2016,"Net balance, mL/kg/h","-0.222 (-0.388, -0.057)",.009,998 (901)
+Analysis,Endpoint,Pairs (patients),"Effect per 0.5 score (95% CI), mL/kg/h",P value,Analysis role
+"Later calendar era, adjusted",Corrected interval net balance,1422 (1280),"-0.211 (-0.289, -0.132)",<0.001,primary remediation association
+"Earlier possible-year stratum, adjusted",Corrected interval net balance,710 (660),"-0.178 (-0.290, -0.066)",0.002,Era-stratified adjusted comparison
+"Later calendar era, unadjusted",Corrected interval net balance,1422 (1280),"-0.217 (-0.299, -0.136)",<0.001,primary supporting unadjusted
+"Later calendar era, complete case",Corrected interval net balance,375 (362),"-0.069 (-0.220, 0.083)",0.373,primary complete case sensitivity
+"Later calendar era, multiple imputation",Corrected interval net balance,1422 (1280),"-0.216 (-0.295, -0.136)",<0.001,primary missing data sensitivity
+"Later calendar era, excluding RRT/thoracic-drain/chest-tube pairs",Corrected interval net balance,1227 (1125),"-0.218 (-0.301, -0.136)",<0.001,primary procedure exclusion sensitivity
+"Later calendar era, official urine output",Official net urine output,1422 (1280),"0.106 (0.052, 0.160)",<0.001,mechanistic component priority
+"Later calendar era, urine-only net balance",Urine-only net balance,1422 (1280),"-0.173 (-0.251, -0.096)",<0.001,mechanistic component priority
+"Later calendar era, nonurine output",Nonurine output,1422 (1280),"0.037 (0.004, 0.070)",0.028,Component diagnostic

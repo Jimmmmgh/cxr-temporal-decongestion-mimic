@@ -1,0 +1,4 @@
+stratum_a,stratum_b,overlapping_patients,interpretation
+earlier,later,5,"Pair assignments are mutually exclusive, but estimates are not patient-independent across these two strata."
+earlier,ambiguous,21,Pair assignments are mutually exclusive; patients may contribute different eligible stays or pairs to different strata.
+later,ambiguous,24,Pair assignments are mutually exclusive; patients may contribute different eligible stays or pairs to different strata.
