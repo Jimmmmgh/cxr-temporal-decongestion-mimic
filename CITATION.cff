@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the aggregate results, please cite the associated article and this repository."
-title: "Temporal radiographic decongestion in MIMIC"
+title: "Report-supervised deep learning of paired chest radiographs for radiographic decongestion: reference-standard testing and fluid-balance association in MIMIC"
 type: software
 authors:
   - family-names: Jin
@@ -13,6 +13,6 @@ authors:
     given-names: Jie
     orcid: "https://orcid.org/0000-0003-2295-2603"
 repository-code: "https://github.com/Jimmmmgh/cxr-temporal-decongestion-mimic"
-date-released: 2026-07-24
+date-released: 2026-07-25
 license: MIT
-version: 1.0.0
+version: 1.1.0

@@ -186,38 +186,136 @@ def main() -> None:
             "author_confirmation": "NOT_ASSESSED_BY_THIS_MANIFEST",
             "aggregate_files_hashed": len(files),
             "clinical_primary": {
-                "n": int(clinical["n"]),
-                "effect_per_0_5_score": float(
-                    clinical["effect_per_0_5_score"]
+                "cohort": "calendar_later_unambiguous",
+                "n": int(
+                    calendar.loc["calendar_later_adjusted_primary", "n"]
                 ),
-                "ci_low": float(clinical["ci_low"]),
-                "ci_high": float(clinical["ci_high"]),
-                "p_holm": float(clinical["p_holm"]),
+                "effect_per_0_5_score": float(
+                    calendar.loc[
+                        "calendar_later_adjusted_primary",
+                        "effect_per_0_5_score",
+                    ]
+                ),
+                "ci_low": float(
+                    calendar.loc[
+                        "calendar_later_adjusted_primary", "ci_low"
+                    ]
+                ),
+                "ci_high": float(
+                    calendar.loc[
+                        "calendar_later_adjusted_primary", "ci_high"
+                    ]
+                ),
+                "p_holm": float(
+                    calendar.loc[
+                        "calendar_later_adjusted_primary",
+                        "p_holm_within_family",
+                    ]
+                ),
             },
             "complete_case": {
-                "n": int(complete["n"]),
-                "effect_per_0_5_score": float(
-                    complete["effect_per_0_5_score"]
+                "cohort": "calendar_later_unambiguous",
+                "n": int(
+                    calendar.loc["calendar_later_complete_case", "n"]
                 ),
-                "ci_low": float(complete["ci_low"]),
-                "ci_high": float(complete["ci_high"]),
+                "effect_per_0_5_score": float(
+                    calendar.loc[
+                        "calendar_later_complete_case",
+                        "effect_per_0_5_score",
+                    ]
+                ),
+                "ci_low": float(
+                    calendar.loc["calendar_later_complete_case", "ci_low"]
+                ),
+                "ci_high": float(
+                    calendar.loc["calendar_later_complete_case", "ci_high"]
+                ),
             },
             "multiple_imputation": {
+                "cohort": "calendar_later_unambiguous",
                 "imputations": 20,
-                "n": int(imputed["n"]),
-                "effect_per_0_5_score": float(
-                    imputed["effect_per_0_5_score"]
+                "n": int(
+                    calendar.loc[
+                        "calendar_later_multiple_imputation", "n"
+                    ]
                 ),
-                "ci_low": float(imputed["ci_low"]),
-                "ci_high": float(imputed["ci_high"]),
+                "effect_per_0_5_score": float(
+                    calendar.loc[
+                        "calendar_later_multiple_imputation",
+                        "effect_per_0_5_score",
+                    ]
+                ),
+                "ci_low": float(
+                    calendar.loc[
+                        "calendar_later_multiple_imputation", "ci_low"
+                    ]
+                ),
+                "ci_high": float(
+                    calendar.loc[
+                        "calendar_later_multiple_imputation", "ci_high"
+                    ]
+                ),
             },
             "strict_stable_device": {
-                "n": int(strict["n"]),
-                "effect_per_0_5_score": float(
-                    strict["effect_per_0_5_score"]
+                "cohort": "calendar_later_unambiguous",
+                "n": int(
+                    calendar_device.loc[
+                        "calendar_later_strict_stable_device", "n"
+                    ]
                 ),
-                "ci_low": float(strict["ci_low"]),
-                "ci_high": float(strict["ci_high"]),
+                "effect_per_0_5_score": float(
+                    calendar_device.loc[
+                        "calendar_later_strict_stable_device",
+                        "effect_per_0_5_score",
+                    ]
+                ),
+                "ci_low": float(
+                    calendar_device.loc[
+                        "calendar_later_strict_stable_device", "ci_low"
+                    ]
+                ),
+                "ci_high": float(
+                    calendar_device.loc[
+                        "calendar_later_strict_stable_device", "ci_high"
+                    ]
+                ),
+            },
+            "legacy_anchor_group_audit": {
+                "status": "legacy_audit_only_not_current_primary",
+                "clinical_primary": {
+                    "n": int(clinical["n"]),
+                    "effect_per_0_5_score": float(
+                        clinical["effect_per_0_5_score"]
+                    ),
+                    "ci_low": float(clinical["ci_low"]),
+                    "ci_high": float(clinical["ci_high"]),
+                    "p_holm": float(clinical["p_holm"]),
+                },
+                "complete_case": {
+                    "n": int(complete["n"]),
+                    "effect_per_0_5_score": float(
+                        complete["effect_per_0_5_score"]
+                    ),
+                    "ci_low": float(complete["ci_low"]),
+                    "ci_high": float(complete["ci_high"]),
+                },
+                "multiple_imputation": {
+                    "imputations": 20,
+                    "n": int(imputed["n"]),
+                    "effect_per_0_5_score": float(
+                        imputed["effect_per_0_5_score"]
+                    ),
+                    "ci_low": float(imputed["ci_low"]),
+                    "ci_high": float(imputed["ci_high"]),
+                },
+                "strict_stable_device": {
+                    "n": int(strict["n"]),
+                    "effect_per_0_5_score": float(
+                        strict["effect_per_0_5_score"]
+                    ),
+                    "ci_low": float(strict["ci_low"]),
+                    "ci_high": float(strict["ci_high"]),
+                },
             },
             "event_component_supplement": {
                 "legacy_all_output_reproduction_max_absolute_difference_ml": float(

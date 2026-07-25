@@ -2,38 +2,44 @@
 
 Code, aggregate results, figure-source data, and reproducibility audits for:
 
-> Report-supervised temporal learning for radiographic decongestion: expert benchmarking and fluid-balance validation in MIMIC
+> Report-supervised deep learning of paired chest radiographs for radiographic decongestion: reference-standard testing and fluid-balance association in MIMIC
 
-## Study summary
+## Current study version
 
-This retrospective study used consecutive frontal chest radiographs from MIMIC-CXR-JPG and linked MIMIC-IV records. A report-supervised model compared paired radiographs and produced a decongestion score. The study evaluated:
+This branch contains the corrected PLOS Digital Health v8 analysis. The study used consecutive frontal chest radiographs from MIMIC-CXR-JPG and linked MIMIC-IV records to evaluate a report-supervised paired-image score for improving, stable, or worsening pulmonary edema and pleural effusion.
 
-1. discrimination of expert-labeled improving, stable, and worsening pulmonary edema and pleural effusion;
-2. performance gain over a current-image-only comparator; and
-3. association between the image-only temporal score and recorded net fluid balance over the exact interval between radiograph timestamps.
+The current clinical cohort contains 2,674 radiograph pairs. Because MIMIC dates are deidentified, calendar strata are based on possible-year intervals derived from anchor information, not reconstructed exact calendar years. The primary exploratory clinical analysis uses 1,422 pairs that are unambiguously in the later possible-year period. The output extraction corrects genitourinary irrigant accounting. These definitions supersede older aggregate outputs in the repository history.
 
-The repository supports inspection and re-execution by researchers who independently obtain access to the controlled MIMIC resources. It does not contain patient-level data.
+The study evaluates:
 
-## Main boundaries
+1. temporal discrimination against held-out, report-informed, radiologist-reviewed reference labels;
+2. paired-image performance relative to current-image-only, shuffled-prior, metadata, and temporal-order controls; and
+3. an exploratory association between the frozen image score and recorded net fluid balance over the exact between-radiograph interval.
 
-- The study-specific expert and clinical subjects were excluded from downstream head fitting and model selection.
-- BioViL-T was pretrained on MIMIC-CXR; evaluation is therefore not pretraining-independent.
+This was not a one-shot training experiment. Developmental held-out data were used during study-specific model development, while the reported reference-standard cohort remained excluded from fitting. BioViL-T was pretrained on MIMIC-CXR, so the evaluation is not pretraining-independent.
+
+## Interpretation boundaries
+
+- The clinical fluid-balance analysis is post hoc and is reported as exploratory construct assessment, not causal validation.
+- The prespecified urine-efficiency primary endpoint did not meet its analysis gate.
+- The complete-case confidence interval for the later-period fluid-balance association included zero.
+- Out-of-sample incremental prediction beyond clinical covariates was limited.
 - All data originated from one academic medical center.
-- The exact fluid-balance analysis is exploratory because the prespecified urine-efficiency and respiratory-support endpoints were null.
-- The stable-device restriction attenuated the fluid-balance association.
-- The results do not establish causal treatment response or clinical deployment readiness.
+- The results do not establish treatment response, causal benefit, clinical validity, or deployment readiness.
 
-## Repository contents
+## Repository map
 
-- `scripts/`: cohort construction, weak-label validation, representation extraction, model fitting, clinical validation, figures, and tables.
-- `sql/`: source queries for the linked clinical variables.
-- `results/`: aggregate locked result tables used in the manuscript.
-- `tables/`: aggregate main and supplemental publication tables.
-- `figure_source_data/`: aggregate values underlying all manuscript figures.
-- `figures/`: publication-quality generated figures.
-- `qa/`: aggregate, non-patient-level audit records.
-- `docs/`: analysis plan, protocol amendment, reporting checklists, and public-release boundary.
-- `tests/`: public-release integrity and privacy checks.
+- `remediation/`: current v8 aggregate analysis scripts, aggregate results, audit records, and tests.
+- `tables/`: current v8 main tables and supporting aggregate source tables.
+- `figure_source_data/`: current v8 aggregate values underlying Figures 1–6.
+- `figures/`: current v8 publication figures in PNG, TIFF, and PDF formats.
+- `scripts/`: cohort construction, model analysis, PLOS build, and audit entry points.
+- `sql/`: source queries for linked clinical variables.
+- `qa/`: public-release privacy and reproducibility audits.
+- `docs/`: protocol amendment/addendum, reporting maps, public-release boundary, and aggregate source map.
+- `tests/`: public integrity, privacy, and build-contract tests.
+
+The mapping from each manuscript table and figure to its aggregate source file is documented in `docs/plos_v8_aggregate_source_map.md`.
 
 ## Controlled data access
 
@@ -43,43 +49,26 @@ https://physionet.org/content/mimic-cxr-jpg/2.1.0/
 
 The linked MIMIC-IV and MIMIC-IV-Note resources are available to credentialed researchers who complete the required training and accept the applicable data use agreements. The authors received no special access privileges. Other qualified researchers can apply through PhysioNet in the same manner.
 
-The data use agreements do not permit redistribution of radiographs, reports, patient-level tables, identifiers, embeddings, predictions, or model weights. These materials are intentionally absent.
+The data use agreements do not permit redistribution of radiographs, reports, patient-level tables, identifiers, embeddings, predictions, or model weights. This repository therefore contains only code, aggregate tables, aggregate figure-source data, and non-patient-level audit records.
 
-## Environment
+## Reproduction
 
-The recorded analysis environment is listed in `environment_versions.txt`. Core Python dependencies are also summarized in `requirements.txt`. GPU-enabled PyTorch and the released BioViL-T/Health Multimodal package may require platform-specific installation.
+The recorded environment is listed in `environment_versions.txt`; core Python dependencies are summarized in `requirements.txt`. Database credentials are read from `PHYSIONET_PGPASSWORD` or `PGPASSWORD` and are not stored here.
 
-Database credentials are read from environment variables:
-
-- `PHYSIONET_PGPASSWORD` (preferred), or
-- `PGPASSWORD`.
-
-No credentials are stored in this repository.
-
-## Reproduction outline
-
-After obtaining the source databases and setting the required paths and read-only database credentials:
-
-1. Construct report-derived progression labels with `scripts/build_report_progression_labels.py`.
-2. Validate the high-precision rules with `scripts/validate_report_labeler.py`.
-3. Build the image manifest and subject-disjoint pair cohorts.
-4. Extract frozen BioViL-T paired representations.
-5. Fit the report-supervised paired and current-image-only heads.
-6. Extract the clinical cohort and exact between-radiograph fluid balance.
-7. Run expert benchmarking, clinical validation, and sensitivity analyses.
-8. Rebuild aggregate tables and figures.
-
-Each stage writes an audit record and fails when frozen subject-separation or data-boundary contracts are violated. Paths and command-line options are documented in each script.
-
-## Public verification
-
-Run:
+For aggregate verification:
 
 ```bash
 python -m pytest -q
+python -m pytest remediation/tests/test_remediation_outputs.py -q
 ```
 
-The public tests verify that aggregate CSV files contain no direct MIMIC identifier columns, that forbidden patient-level formats are absent, and that source-data and audit assets are present.
+To rebuild the current aggregate tables and figures after the frozen remediation manifest is available:
+
+```bash
+python scripts/build_plos_v8_tables_figures.py --config config/plos_v8_build.json
+```
+
+Full re-execution starts with independently obtained controlled MIMIC resources, uses the cohort and representation scripts in `scripts/`, and then runs the staged analyses in `remediation/scripts/`. Each stage writes an audit record and checks frozen cohort, subject-separation, and data-boundary contracts.
 
 ## Licensing
 

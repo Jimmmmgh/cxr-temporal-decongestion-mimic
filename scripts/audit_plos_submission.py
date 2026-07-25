@@ -84,6 +84,16 @@ def audit_docx(path: Path) -> dict[str, Any]:
                             protected = True
                         if item == "trackRevisions":
                             tracking_enabled = True
+                    lowered = name.lower()
+                    if (
+                        lowered.startswith("word/comments")
+                        and lowered.endswith(".xml")
+                        and any(
+                            local_name(element.tag) in {"comment", "commentEx"}
+                            for element in root.iter()
+                        )
+                    ):
+                        comments.append(name)
                 if name.endswith(".rels"):
                     root = parse_xml(archive.read(name), f"{path.name}:{name}")
                     for relationship in root.findall(f"{{{REL_NS}}}Relationship"):
@@ -91,9 +101,6 @@ def audit_docx(path: Path) -> dict[str, Any]:
                             external.append(
                                 f"{name}:{relationship.attrib.get('Type', '')}:{relationship.attrib.get('Target', '')}"
                             )
-                lowered = name.lower()
-                if lowered.startswith("word/comments") and lowered.endswith(".xml"):
-                    comments.append(name)
             if tracked:
                 findings.append(f"tracked_changes:{len(tracked)}")
             if comments:

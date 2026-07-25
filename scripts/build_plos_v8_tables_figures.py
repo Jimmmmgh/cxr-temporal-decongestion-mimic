@@ -1083,8 +1083,9 @@ def figure1(ctx: BuildContext, data: dict[str, pd.DataFrame]) -> None:
         0.50,
         0.115,
         (
-            "The analytical roles were mutually exclusive. Evaluation was not independent of encoder pretraining; "
-            "all downstream reference-standard and clinical subjects were excluded from development and tuning."
+            "Analytical roles were mutually exclusive.\n"
+            "Evaluation was not independent of encoder pretraining.\n"
+            "Reference-standard and clinical subjects were excluded from downstream development and tuning."
         ),
         ha="center",
         va="center",

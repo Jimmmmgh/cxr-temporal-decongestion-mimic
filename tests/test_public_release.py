@@ -89,11 +89,29 @@ def test_required_public_assets_exist():
         ROOT / "CITATION.cff",
         ROOT / "scripts" / "train_biovilt_models.py",
         ROOT / "scripts" / "run_interval_fluid_validation.py",
-        ROOT / "scripts" / "make_plos_figures_v2.py",
-        ROOT / "results" / "expert_model_performance_biovilt_report_clinicalholdout.csv",
-        ROOT / "results" / "interval_fluid_validation_clinicalholdout.csv",
-        ROOT / "tables" / "tableS9_clinical_missingness.csv",
-        ROOT / "figure_source_data" / "Fig5_net_balance_forest.csv",
+        ROOT / "scripts" / "build_plos_v8_tables_figures.py",
+        ROOT / "remediation" / "results" / "prespecified_clinical_outcomes.csv",
+        ROOT / "remediation" / "results" / "calendar_later_missingness.csv",
+        ROOT / "tables" / "table1_expert_performance.csv",
+        ROOT / "tables" / "table3_clinical_validation.csv",
+        ROOT / "tables" / "tables_manifest.csv",
+        ROOT / "figure_source_data" / "Fig1A_analytical_roles.csv",
+        ROOT / "figure_source_data" / "Fig5A_B_calendar_later_remediation.csv",
+        ROOT / "figure_source_data" / "Fig6C_oos_incremental_r2.csv",
+        ROOT / "figure_source_data" / "source_data_manifest.csv",
+        ROOT / "figures" / "Fig1.png",
+        ROOT / "figures" / "Fig6.pdf",
+        ROOT / "docs" / "PROTOCOL_ADDENDUM_20260725.md",
+        ROOT / "docs" / "plos_v8_aggregate_source_map.md",
         ROOT / "qa" / "public_release_privacy_audit.json",
     ]
     assert all(path.is_file() and path.stat().st_size > 0 for path in required)
+
+
+def test_superseded_confusion_and_calibration_assets_are_absent():
+    superseded = {
+        ROOT / "figure_source_data" / "Fig4A_confusion_counts.csv",
+        ROOT / "figure_source_data" / "Fig4B_calibration_bins.csv",
+        ROOT / "figure_source_data" / "Fig4C_calibration_metrics.csv",
+    }
+    assert not any(path.exists() for path in superseded)

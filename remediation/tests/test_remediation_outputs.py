@@ -46,7 +46,8 @@ def test_required_outputs_exist() -> None:
         RESULTS / "cross_order_stress_seed_metrics.csv",
         RESULTS / "cross_order_stress_ensemble_metrics.csv",
         RESULTS / "cross_order_stress_differences.csv",
-        RESULTS / "prespecified_negative_endpoints.csv",
+        RESULTS / "prespecified_clinical_outcomes.csv",
+        RESULTS / "calendar_later_missingness.csv",
         QA / "anchor_year_identifiability_audit.json",
         QA / "source_field_availability.json",
         QA / "interval_output_component_extraction_audit.json",
@@ -341,8 +342,8 @@ def test_forward_head_cross_order_stress_behaves_directionally() -> None:
     assert read_json("cross_order_stress_assertions.json")["status"] == "PASS"
 
 
-def test_prespecified_negative_endpoints_are_traceable() -> None:
-    frame = pd.read_csv(RESULTS / "prespecified_negative_endpoints.csv")
+def test_prespecified_clinical_outcomes_are_traceable() -> None:
+    frame = pd.read_csv(RESULTS / "prespecified_clinical_outcomes.csv")
     assert set(frame["endpoint"]) == {
         "urine_efficiency_ml_kg_mg",
         "urine_output_24h_ml_kg",
@@ -366,6 +367,23 @@ def test_prespecified_negative_endpoints_are_traceable() -> None:
     assert frame["source_file"].eq(
         "results/clinical_associations_biovilt_report.csv"
     ).all()
+
+
+def test_calendar_later_missingness_matches_supplement() -> None:
+    frame = pd.read_csv(RESULTS / "calendar_later_missingness.csv").set_index(
+        "variable"
+    )
+    assert len(frame) == 11
+    assert frame["denominator_n"].eq(1422).all()
+    assert int(
+        frame.loc["baseline_pulmonary_edema_structured_label", "missing_n"]
+    ) == 431
+    assert int(
+        frame.loc["followup_support_device_structured_label", "missing_n"]
+    ) == 478
+    assert int(frame.loc["creatinine_change", "missing_n"]) == 287
+    expected = (100 * frame["missing_n"] / frame["denominator_n"]).round(1)
+    assert np.allclose(expected, frame["missing_percent"])
 
 
 def test_aggregate_results_do_not_export_row_level_identifiers() -> None:

@@ -1,0 +1,12 @@
+variable,missing_n,denominator_n,missing_percent
+baseline_pulmonary_edema_structured_label,431,1422,30.3
+baseline_pleural_effusion_structured_label,226,1422,15.9
+baseline_pulmonary_edema_uncertain_label,135,1422,9.5
+baseline_pleural_effusion_uncertain_label,21,1422,1.5
+baseline_creatinine,12,1422,0.8
+baseline_blood_urea_nitrogen,17,1422,1.2
+mean_arterial_pressure_6h,1,1422,0.1
+baseline_support_device_structured_label,454,1422,31.9
+followup_support_device_structured_label,478,1422,33.6
+urine_output_24h,9,1422,0.6
+creatinine_change,287,1422,20.2
