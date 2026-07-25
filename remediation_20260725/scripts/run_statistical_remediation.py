@@ -939,13 +939,7 @@ def source_field_audit(scored: pd.DataFrame) -> tuple[dict[str, object], pd.Data
                 if not path.is_file() or path.name.lower() not in event_names:
                     continue
                 relative = path.relative_to(physionet_root).as_posix()
-                lower = relative.lower()
-                if (
-                    "mimiciv" in lower
-                    or "mimic-iv" in lower
-                    or "mimic_iv" in lower
-                ):
-                    local_event_files.append(relative)
+                local_event_files.append(relative)
         else:
             local_event_scan_status = "CONFIGURED_DATA_ROOT_NOT_FOUND"
     local_event_files.sort()

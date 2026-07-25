@@ -72,7 +72,10 @@ if (Test-Path -LiteralPath $auditFile) {
     Remove-Item -LiteralPath $auditFull -Force
 }
 
-$pdftoppm = Get-Command pdftoppm -ErrorAction SilentlyContinue
+$pdftoppm = Get-Command pdftoppm.exe -ErrorAction SilentlyContinue
+if ($null -eq $pdftoppm) {
+    $pdftoppm = Get-Command pdftoppm -ErrorAction SilentlyContinue
+}
 if ($null -eq $pdftoppm) {
     throw "pdftoppm is required to produce page-level PNGs for visual QA."
 }
